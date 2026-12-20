@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>كتالوج موديلات المصنع</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #f5f6f8;
+    color: #202633;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eceef1;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 9px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    font-size: 17px;
+}
+
+.logo p {
+    font-size: 10px;
+    color: #999;
+}
+
+.header-label {
+    font-size: 12px;
+    color: #888;
+}
+
+/* CONTAINER */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.page-heading p {
+    color: #9299a5;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    background: #202b3c;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #34445d;
+}
+
+.secondary-btn {
+    background: #eee;
+    color: #555;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* SEARCH */
+
+.search-box {
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    width: 100%;
+    height: 48px;
+    padding: 0 17px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+    background: white;
+}
+
+.search-box input:focus {
+    border-color: #202b3c;
+}
+
+/* CODES GRID */
+
+.codes-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 17px;
+}
+
+.code-card {
+    background: white;
+    border: 1px solid #e9ebef;
+    border-radius: 9px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .25s;
+    position: relative;
+}
+
+.code-card:hover {
+    border-color: #202b3c;
+    background: #f1f4f8;
+    transform: translateY(-4px);
+}
+
+.code-card h3 {
+    font-size: 17px;
+    font-weight: 800;
+    direction: ltr;
+    color: #263247;
+}
+
+/* ADD MODEL FORM */
+
+.form-page {
+    display: none;
+}
+
+.form-card {
+    background: white;
+    border: 1px solid #eceef1;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.form-card h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #424b5b;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 12px;
+    outline: none;
+    background: #fff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #202b3c;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-hint {
+    color: #999;
+    font-size: 10px;
+}
+
+.stock-matrix-wrap {
+    overflow-x: auto;
+    border: 1px solid #eceef1;
+    border-radius: 8px;
+}
+
+.stock-matrix {
+    min-width: 520px;
+}
+
+.stock-matrix th,
+.stock-matrix td {
+    padding: 9px;
+}
+
+.stock-matrix input {
+    min-width: 90px;
+    padding: 9px !important;
+}
+
+.stock-matrix-total {
+    color: #202b3c;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.stock-matrix-empty {
+    padding: 16px;
+    color: #999;
+    font-size: 11px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* IMAGE PREVIEW */
+
+.image-preview {
+    width: 150px;
+    height: 150px;
+    border-radius: 8px;
+    border: 1px dashed #ccc;
+    overflow: hidden;
+    margin-top: 10px;
+    display: none;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* DETAILS */
+
+.details-page {
+    display: none;
+}
+
+.back-btn {
+    border: none;
+    background: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 30px;
+    color: #555;
+    border: 1px solid #e8e8e8;
+}
+
+.details-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.details-actions .back-btn {
+    margin-bottom: 0;
+}
+
+.delete-btn {
+    border: 1px solid red;
+    background: white;
+    color: red;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.delete-btn:hover {
+    background: rgb(201, 2, 2);
+    color: white;
+}
+
+.details-heading {
+    margin-bottom: 30px;
+}
+
+.details-heading span {
+    display: inline-block;
+    background: #eaf0f7;
+    color: #202b3c;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    direction: ltr;
+}
+
+.details-heading h1 {
+    font-size: 28px;
+    margin: 15px 0 8px;
+}
+
+.details-heading p {
+    color: #9299a5;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.details-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.model-image {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    height: 550px;
+}
+
+.model-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.zoomable-image {
+    cursor: zoom-in;
+}
+
+.image-zoom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px 20px;
+    background: rgba(10, 14, 20, 0.94);
+}
+
+.image-zoom-modal.is-open {
+    display: flex;
+}
+
+.image-zoom-stage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.image-zoom-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: translate(0, 0) scale(1);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.image-zoom-stage img.is-dragging {
+    cursor: grabbing;
+}
+
+.image-zoom-toolbar {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+}
+
+.image-zoom-toolbar button,
+.image-zoom-close {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.image-zoom-toolbar button:hover,
+.image-zoom-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.image-zoom-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    font-size: 28px;
+}
+
+.information {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-box {
+    background: white;
+    border: 1px solid #eceef1;
+    padding: 22px;
+    border-radius: 9px;
+}
+
+.info-box h3 {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f2f4;
+    font-size: 12px;
+}
+
+.info-row span {
+    color: #9299a5;
+}
+
+.colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.color {
+    padding: 8px 16px;
+    background: #f5f5f5;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px 8px;
+    text-align: right;
+    font-size: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    color: #999;
+}
+
+.total {
+    margin-top: 18px;
+    background: #f1f4f8;
+    padding: 16px;
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.total strong {
+    color: #202b3c;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #202b3c;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    font-size: 12px;
+    display: none;
+    z-index: 100;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .codes-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+
+    .codes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .model-image {
+        height: 400px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .header-label {
+        display: none;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+
+        <img class="logo-icon" src="WhatsApp Image 2026-12-20 at 9.45.44 PM.jpeg" alt="لوجو المصنع">
+
+        <div>
+            <h2>Sella Style Factoury</h2>
+            <p>إدارة وأرشفة الموديلات</p>
+        </div>
+
+    </div>
+
+    <div class="header-label">
+        نظام إدارة موديلات المصنع
+    </div>
+
+</header>
+
+
+<!-- HOME PAGE -->
+
+<main class="container" id="homePage">
+
+    <div class="page-heading">
+
+        <div>
+            <h1>أكواد الموديلات</h1>
+            <p id="modelsCount">جميع موديلات المصنع</p>
+        </div>
+
+        <button class="primary-btn" onclick="showAddForm()">
+            + إضافة موديل جديد
+        </button>
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="ابحث بكود الموديل..."
+        >
+
+    </div>
+
+    <div class="codes-grid" id="codesGrid"></div>
+
+</main>
+
+
+<!-- ADD MODEL PAGE -->
+
+<main class="container form-page" id="addPage">
+
+    <button class="back-btn" onclick="showHome()">
+        → الرجوع للأكواد
+    </button>
+
+    <div class="page-heading">
+
+        <div>
+            <h1>إضافة موديل جديد</h1>
+            <p>أدخل بيانات الموديل لحفظه في الكتالوج</p>
+        </div>
+
+    </div>
+
+    <div class="form-card">
+
+        <h2>بيانات الموديل</h2>
+
+        <form id="modelForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>كود الموديل *</label>
+
+                    <input
+                        type="text"
+                        id="modelCode"
+                        placeholder="مثال: MD-006"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>اسم الموديل *</label>
+
+                    <input
+                        type="text"
+                        id="modelName"
+                        placeholder="اسم الموديل"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>وصف الموديل</label>
+
+                    <textarea
+                        id="modelDescription"
+                        placeholder="اكتب وصف الموديل..."
+                    ></textarea>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>صورة الموديل</label>
+
+                    <input
+                        type="file"
+                        id="modelImage"
+                        accept="image/*"
+                    >
+
+                    <span class="form-hint">
+                        اختر صورة الموديل من جهازك.
+                    </span>
+
+                    <div class="image-preview" id="imagePreview">
+                        <img id="previewImg" class="zoomable-image" src="" alt="معاينة الصورة" tabindex="0" role="button" aria-label="تكبير صورة الموديل">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>نوع القماش</label>
+
+                    <input
+                        type="text"
+                        id="modelFabric"
+                        placeholder="مثال: قطن 100%"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>وزن القماش</label>
+
+                    <input
+                        type="text"
+                        id="modelWeight"
+                        placeholder="مثال: 220 جرام"
+                    >
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>الألوان المتاحة</label>
+
+                    <input
+                        type="text"
+                        id="modelColors"
+                        placeholder="أسود، أبيض، كحلي"
+                    >
+
+                    <span class="form-hint">
+                        افصل بين الألوان باستخدام الفاصلة.
+                    </span>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>المقاسات المتاحة</label>
+
+                    <input
+                        type="text"
+                        id="modelSizes"
+                        placeholder="S، M، L، XL"
+                    >
+
+                    <span class="form-hint">
+                        اكتب المقاسات وافصل بينها بفاصلة، مثل: S، M، L.
+                    </span>
+
+                </div>
+
+                <div class="form-group full">
+                    <label>الكميات حسب اللون والمقاس</label>
+                    <span class="form-hint">اكتب كمية كل مقاس لكل لون. إجمالي اللون والموديل يتحسب تلقائيًا.</span>
+                    <div class="stock-matrix-wrap" id="stockMatrixWrap">
+                        <p class="stock-matrix-empty">أدخل الألوان والمقاسات أولًا لعرض جدول الكميات.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="primary-btn">
+                    حفظ الموديل
+                </button>
+
+                <button type="button" class="secondary-btn" onclick="showHome()">
+                    إلغاء
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<!-- DETAILS PAGE -->
+
+<main class="container details-page" id="detailsPage">
+
+    <div class="details-actions">
+        <button class="back-btn" onclick="showHome()">
+            → الرجوع للأكواد
+        </button>
+        <button class="delete-btn" onclick="deleteCurrentModel()">
+            حذف الموديل
+        </button>
+    </div>
+
+    <div id="detailsContent"></div>
+
+</main>
+
+
+<div class="toast" id="toast"></div>
+
+<div class="image-zoom-modal" id="imageZoomModal" role="dialog" aria-modal="true" aria-label="عرض صورة الموديل">
+    <button class="image-zoom-close" id="closeImageZoom" type="button" aria-label="إغلاق">&times;</button>
+    <div class="image-zoom-toolbar">
+        <button id="zoomOut" type="button" aria-label="تصغير">−</button>
+        <button id="zoomReset" type="button" aria-label="إعادة ضبط التكبير">↺</button>
+        <button id="zoomIn" type="button" aria-label="تكبير">+</button>
+    </div>
+    <div class="image-zoom-stage" id="imageZoomStage">
+        <img id="zoomedImage" src="" alt="">
+    </div>
+</div>
+
+
+<script>
+
+/* DEFAULT DATA */
+
+const defaultModels = [
+
+    {
+        id: 1,
+        code: "MD-001",
+        name: "تيشيرت قطن أساسي",
+        description: "تيشيرت مصنوع من القطن عالي الجودة.",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900",
+        fabric: "قطن 100%",
+        weight: "220 جرام",
+        colors: ["أسود", "أبيض", "كحلي"],
+        quantities: {
+            S: 50,
+            M: 100,
+            L: 120,
+            XL: 80,
+            XXL: 40
+        }
+    },
+
+    {
+        id: 2,
+        code: "MD-002",
+        name: "تيشيرت أوفر سايز",
+        description: "تيشيرت بتصميم واسع وعصري.",
+        image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900",
+        fabric: "قطن",
+        weight: "240 جرام",
+        colors: ["أسود", "رمادي"],
+        quantities: {
+            M: 60,
+            L: 90,
+            XL: 50
+        }
+    },
+
+    {
+        id: 3,
+        code: "MD-003",
+        name: "هودي كلاسيك",
+        description: "هودي بتصميم كلاسيكي وخامة مريحة.",
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900",
+        fabric: "قطن مبطن",
+        weight: "300 جرام",
+        colors: ["أسود", "بيج"],
+        quantities: {
+            M: 30,
+            L: 60,
+            XL: 40
+        }
+    }
+
+];
+
+
+/* LOAD DATA FROM LOCAL STORAGE */
+
+let models = JSON.parse(localStorage.getItem("factoryModels"));
+
+if (!models) {
+
+    models = defaultModels;
+
+    saveModels();
+
+}
+
+
+/* SAVE DATA */
+
+function saveModels() {
+
+    localStorage.setItem(
+        "factoryModels",
+        JSON.stringify(models)
+    );
+
+}
+
+
+/* DISPLAY CODES */
+
+function displayCodes(data = models) {
+
+    const grid = document.getElementById("codesGrid");
+
+    grid.innerHTML = "";
+
+    document.getElementById("modelsCount").textContent =
+        `عدد الموديلات: ${data.length}`;
+
+    if (data.length === 0) {
+
+        grid.innerHTML = `
+            <div style="grid-column:1/-1;text-align:center;padding:50px;color:#999">
+                لا توجد موديلات بهذا الكود
+            </div>
+        `;
+
+        return;
+
+    }
+
+    data.forEach(model => {
+
+        const card = document.createElement("div");
+
+        card.className = "code-card";
+
+        const title = document.createElement("h3");
+
+        title.textContent = model.code;
+
+        card.appendChild(title);
+
+        card.onclick = () => showDetails(model.id);
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* SEARCH */
+
+document.getElementById("searchInput")
+.addEventListener("input", function() {
+
+    const value = this.value.trim().toLowerCase();
+
+    const filtered = models.filter(model =>
+        model.code.toLowerCase().includes(value)
+    );
+
+    displayCodes(filtered);
+
+});
+
+
+/* COLOR AND SIZE STOCK MATRIX */
+
+function parseFormList(value) {
+    return [...new Set(value.split(/[,،]/).map(item => item.trim()).filter(Boolean))];
+}
+
+function renderStockMatrix() {
+    const colors = parseFormList(document.getElementById("modelColors").value);
+    const sizes = parseFormList(document.getElementById("modelSizes").value)
+        .map(size => size.toUpperCase());
+    const wrap = document.getElementById("stockMatrixWrap");
+    const previousValues = new Map();
+
+    wrap.querySelectorAll(".stock-quantity").forEach(input => {
+        previousValues.set(`${input.dataset.color}::${input.dataset.size}`, input.value);
+    });
+
+    wrap.replaceChildren();
+
+    if (!colors.length || !sizes.length) {
+        const message = document.createElement("p");
+        message.className = "stock-matrix-empty";
+        message.textContent = "أدخل الألوان والمقاسات أولًا لعرض جدول الكميات.";
+        wrap.appendChild(message);
+        return;
+    }
+
+    const table = document.createElement("table");
+    table.className = "stock-matrix";
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    ["اللون", ...sizes, "إجمالي اللون"].forEach(label => {
+        const th = document.createElement("th");
+        th.textContent = label;
+        headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
+    colors.forEach(color => {
+        const row = document.createElement("tr");
+        const colorCell = document.createElement("td");
+        colorCell.textContent = color;
+        row.appendChild(colorCell);
+
+        sizes.forEach(size => {
+            const cell = document.createElement("td");
+            const input = document.createElement("input");
+            input.className = "stock-quantity";
+            input.type = "number";
+            input.min = "0";
+            input.step = "1";
+            input.inputMode = "numeric";
+            input.placeholder = "0";
+            input.dataset.color = color;
+            input.dataset.size = size;
+            input.setAttribute("aria-label", `كمية ${color} مقاس ${size}`);
+            input.value = previousValues.get(`${color}::${size}`) || "";
+            cell.appendChild(input);
+            row.appendChild(cell);
+        });
+
+        const totalCell = document.createElement("td");
+        totalCell.className = "stock-matrix-total";
+        totalCell.textContent = "0 قطعة";
+        row.appendChild(totalCell);
+        tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    updateStockMatrixTotals();
+}
+
+function updateStockMatrixTotals() {
+    document.querySelectorAll("#stockMatrixWrap .stock-matrix tbody tr").forEach(row => {
+        const total = [...row.querySelectorAll(".stock-quantity")]
+            .reduce((sum, input) => sum + (Number(input.value) || 0), 0);
+        row.querySelector(".stock-matrix-total").textContent = `${total} قطعة`;
+    });
+}
+
+document.getElementById("modelColors").addEventListener("input", renderStockMatrix);
+document.getElementById("modelSizes").addEventListener("input", renderStockMatrix);
+document.getElementById("stockMatrixWrap").addEventListener("input", updateStockMatrixTotals);
+
+
+/* SHOW ADD FORM */
+
+function showAddForm() {
+
+    hideAllPages();
+
+    document.getElementById("addPage").style.display = "block";
+
+    document.getElementById("modelForm").reset();
+
+    selectedImage = "";
+    document.getElementById("modelImage").value = "";
+    document.getElementById("previewImg").src = "";
+    document.getElementById("imagePreview").style.display = "none";
+    renderStockMatrix();
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* IMAGE UPLOAD & PREVIEW */
+
+let selectedImage = "";
+
+document.getElementById("modelImage")
+.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("من فضلك اختر ملف صورة صحيح.");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        alert("حجم الصورة كبير. من فضلك اختر صورة أقل من 10 ميجابايت.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const image = new Image();
+
+        image.onload = function() {
+
+            // تصغير وضغط الصورة لتقليل مساحة التخزين
+            const canvas = document.createElement("canvas");
+            const maxDimension = 1200;
+
+            let width = image.width;
+            let height = image.height;
+
+            if (width > maxDimension || height > maxDimension) {
+                const ratio = Math.min(maxDimension / width, maxDimension / height);
+                width = Math.round(width * ratio);
+                height = Math.round(height * ratio);
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const context = canvas.getContext("2d");
+            context.drawImage(image, 0, 0, width, height);
+
+            selectedImage = canvas.toDataURL("image/jpeg", 0.75);
+
+            const preview = document.getElementById("imagePreview");
+            const img = document.getElementById("previewImg");
+
+            img.src = selectedImage;
+            preview.style.display = "block";
+
+        };
+
+        image.onerror = function() {
+            alert("تعذر قراءة الصورة، جرب صورة أخرى.");
+            selectedImage = "";
+            document.getElementById("modelImage").value = "";
+        };
+
+        image.src = event.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* ADD NEW MODEL */
+
+document.getElementById("modelForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const code = document.getElementById("modelCode")
+        .value.trim().toUpperCase();
+
+    const name = document.getElementById("modelName")
+        .value.trim();
+
+    const description = document.getElementById("modelDescription")
+        .value.trim();
+
+    const image = selectedImage;
+
+    const fabric = document.getElementById("modelFabric")
+        .value.trim();
+
+    const weight = document.getElementById("modelWeight")
+        .value.trim();
+
+    const colorsInput = document.getElementById("modelColors")
+        .value.trim();
+
+    const sizesInput = document.getElementById("modelSizes")
+        .value.trim();
+
+
+    // CHECK DUPLICATE CODE
+
+    const exists = models.some(model =>
+        model.code.toLowerCase() === code.toLowerCase()
+    );
+
+    if (exists) {
+
+        alert("كود الموديل موجود بالفعل، من فضلك أدخل كودًا مختلفًا.");
+
+        return;
+
+    }
+
+
+    // COLORS
+
+    const colors = parseFormList(colorsInput);
+    const sizes = parseFormList(sizesInput).map(size => size.toUpperCase());
+    const quantitiesByColor = {};
+    const quantities = {};
+
+    for (const size of sizes) {
+        if (Object.hasOwn(quantities, size)) {
+            alert("يوجد مقاس مكرر: " + size);
+            return;
+        }
+        quantities[size] = 0;
+    }
+
+    for (const color of colors) {
+        quantitiesByColor[color] = {};
+
+        for (const size of sizes) {
+            const input = [...document.querySelectorAll(".stock-quantity")]
+                .find(item => item.dataset.color === color && item.dataset.size === size);
+            const quantityText = input?.value.trim() || "0";
+            const quantity = Number(quantityText);
+
+            if (!Number.isSafeInteger(quantity) || quantity < 0) {
+                alert(`تأكد من إدخال كمية صحيحة للون ${color} مقاس ${size}.`);
+                input?.focus();
+                return;
+            }
+
+            quantitiesByColor[color][size] = quantity;
+            quantities[size] += quantity;
+        }
+    }
+
+
+    // CREATE MODEL
+
+    const newModel = {
+
+        id: Date.now(),
+
+        code,
+
+        name,
+
+        description,
+
+        image,
+
+        fabric,
+
+        weight,
+
+        colors,
+
+        quantitiesByColor,
+
+        quantities
+
+    };
+
+
+    // SAVE MODEL
+
+    models.push(newModel);
+
+    try {
+        saveModels();
+    } catch (error) {
+        models.pop();
+        alert("مساحة التخزين في المتصفح غير كافية لحفظ الصورة. جرّب صورة أصغر.");
+        return;
+    }
+
+
+    // RESET & RETURN
+
+    this.reset();
+    selectedImage = "";
+    document.getElementById("previewImg").src = "";
+    document.getElementById("imagePreview").style.display = "none";
+
+    showHome();
+
+    displayCodes();
+
+    showToast("تمت إضافة الموديل بنجاح ✓");
+
+});
+
+
+/* SHOW DETAILS */
+
+let selectedModelId = null;
+
+function showDetails(id) {
+
+    const model = models.find(item => item.id === id);
+
+    if (!model) return;
+
+    selectedModelId = id;
+
+    hideAllPages();
+
+    document.getElementById("detailsPage").style.display = "block";
+
+    const quantities = model.quantities || {};
+    const total = Object.values(quantities)
+        .reduce((sum, quantity) => sum + quantity, 0);
+    const sizes = Object.keys(quantities);
+    const quantitiesByColor = model.quantitiesByColor;
+    const hasColorStock = quantitiesByColor && Object.keys(quantitiesByColor).length;
+    const stockTable = hasColorStock
+        ? `
+            <table class="stock-matrix">
+                <thead>
+                    <tr>
+                        <th>اللون</th>
+                        ${sizes.map(size => `<th>${size}</th>`).join("")}
+                        <th>إجمالي اللون</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${Object.entries(quantitiesByColor).map(([color, stock]) => {
+                        const colorTotal = Object.values(stock).reduce((sum, quantity) => sum + quantity, 0);
+                        return `
+                            <tr>
+                                <td>${color}</td>
+                                ${sizes.map(size => `<td>${stock[size] || 0} قطعة</td>`).join("")}
+                                <td class="stock-matrix-total">${colorTotal} قطعة</td>
+                            </tr>
+                        `;
+                    }).join("")}
+                </tbody>
+            </table>
+        `
+        : `
+            <table>
+                <thead><tr><th>المقاس</th><th>العدد</th></tr></thead>
+                <tbody>
+                    ${Object.entries(quantities).map(([size, quantity]) => `
+                        <tr><td>${size}</td><td>${quantity} قطعة</td></tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        `;
+
+    const image = model.image ||
+        "https://placehold.co/800x800?text=No+Image";
+
+    document.getElementById("detailsContent").innerHTML = `
+
+        <div class="details-heading">
+
+            <span>${model.code}</span>
+
+            <h1>${model.name}</h1>
+
+            <p>${model.description || "لا يوجد وصف لهذا الموديل."}</p>
+
+        </div>
+
+        <div class="details-layout">
+
+            <div class="model-image">
+
+                <img class="zoomable-image" src="${image}" alt="${model.name}" tabindex="0" role="button" aria-label="تكبير صورة ${model.name}">
+
+            </div>
+
+            <div class="information">
+
+                <div class="info-box">
+
+                    <h3>مواصفات الموديل</h3>
+
+                    <div class="info-row">
+                        <span>كود الموديل</span>
+                        <strong>${model.code}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>نوع القماش</span>
+                        <strong>${model.fabric || "-"}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>وزن القماش</span>
+                        <strong>${model.weight || "-"}</strong>
+                    </div>
+
+                </div>
+
+                <div class="info-box">
+
+                    <h3>الألوان المتاحة</h3>
+
+                    <div class="colors">
+
+                        ${(model.colors || []).map(color => `
+                            <span class="color">${color}</span>
+                        `).join("") || "لا توجد ألوان مسجلة"}
+
+                    </div>
+
+                </div>
+
+                <div class="info-box">
+
+                    <h3>المقاسات والكميات</h3>
+
+                    <div class="stock-matrix-wrap">${stockTable}</div>
+
+                    <div class="total">
+
+                        <span>إجمالي القطع</span>
+
+                        <strong>${total} قطعة</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* DELETE MODEL */
+
+function deleteCurrentModel() {
+    const modelIndex = models.findIndex(item => item.id === selectedModelId);
+    if (modelIndex === -1) return;
+
+    const model = models[modelIndex];
+    const confirmed = confirm(`هل أنت متأكد من حذف الموديل ${model.code}؟ لا يمكن التراجع عن هذا الإجراء.`);
+    if (!confirmed) return;
+
+    models.splice(modelIndex, 1);
+
+    try {
+        saveModels();
+    } catch (error) {
+        models.splice(modelIndex, 0, model);
+        alert("تعذر حفظ الحذف. لم يتم حذف الموديل.");
+        return;
+    }
+
+    selectedModelId = null;
+    showHome();
+    showToast("تم حذف الموديل بنجاح ✓");
+}
+
+
+/* PAGE NAVIGATION */
+
+function hideAllPages() {
+
+    document.getElementById("homePage").style.display = "none";
+
+    document.getElementById("addPage").style.display = "none";
+
+    document.getElementById("detailsPage").style.display = "none";
+
+}
+
+
+function showHome() {
+
+    hideAllPages();
+
+    document.getElementById("homePage").style.display = "block";
+
+    document.getElementById("searchInput").value = "";
+
+    displayCodes();
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* TOAST MESSAGE */
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.style.display = "block";
+
+    setTimeout(() => {
+
+        toast.style.display = "none";
+
+    }, 3000);
+
+}
+
+
+/* IMAGE ZOOM VIEWER */
+
+const imageZoomModal = document.getElementById("imageZoomModal");
+const zoomedImage = document.getElementById("zoomedImage");
+const imageZoomStage = document.getElementById("imageZoomStage");
+let zoomLevel = 1;
+let imageOffsetX = 0;
+let imageOffsetY = 0;
+let dragStart = null;
+let previousFocusedElement = null;
+let previousBodyOverflow = "";
+
+function updateZoomedImage() {
+    zoomedImage.style.transform =
+        `translate(${imageOffsetX}px, ${imageOffsetY}px) scale(${zoomLevel})`;
+}
+
+function openImageZoom(image) {
+    if (!image.src) return;
+
+    previousFocusedElement = image;
+    previousBodyOverflow = document.body.style.overflow;
+    zoomedImage.src = image.src;
+    zoomedImage.alt = image.alt || "صورة الموديل";
+    zoomLevel = 1;
+    imageOffsetX = 0;
+    imageOffsetY = 0;
+    updateZoomedImage();
+    imageZoomModal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("closeImageZoom").focus();
+}
+
+function closeImageZoom() {
+    imageZoomModal.classList.remove("is-open");
+    document.body.style.overflow = previousBodyOverflow;
+    zoomedImage.src = "";
+    if (previousFocusedElement) previousFocusedElement.focus();
+}
+
+function changeZoom(amount) {
+    zoomLevel = Math.min(5, Math.max(1, zoomLevel + amount));
+    if (zoomLevel === 1) {
+        imageOffsetX = 0;
+        imageOffsetY = 0;
+    }
+    updateZoomedImage();
+}
+
+document.addEventListener("click", function(event) {
+    const image = event.target.closest(".zoomable-image");
+    if (image) openImageZoom(image);
+});
+
+document.addEventListener("keydown", function(event) {
+    const image = event.target.closest?.(".zoomable-image");
+    if (image && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        openImageZoom(image);
+    }
+
+    if (event.key === "Escape" && imageZoomModal.classList.contains("is-open")) {
+        closeImageZoom();
+    }
+});
+
+document.getElementById("closeImageZoom").addEventListener("click", closeImageZoom);
+document.getElementById("zoomIn").addEventListener("click", () => changeZoom(0.5));
+document.getElementById("zoomOut").addEventListener("click", () => changeZoom(-0.5));
+document.getElementById("zoomReset").addEventListener("click", () => {
+    zoomLevel = 1;
+    imageOffsetX = 0;
+    imageOffsetY = 0;
+    updateZoomedImage();
+});
+
+imageZoomModal.addEventListener("click", function(event) {
+    if (event.target === imageZoomModal) closeImageZoom();
+});
+
+imageZoomStage.addEventListener("wheel", function(event) {
+    event.preventDefault();
+    changeZoom(event.deltaY < 0 ? 0.25 : -0.25);
+}, { passive: false });
+
+imageZoomStage.addEventListener("pointerdown", function(event) {
+    if (zoomLevel <= 1) return;
+    dragStart = {
+        x: event.clientX - imageOffsetX,
+        y: event.clientY - imageOffsetY
+    };
+    imageZoomStage.setPointerCapture(event.pointerId);
+    zoomedImage.classList.add("is-dragging");
+});
+
+imageZoomStage.addEventListener("pointermove", function(event) {
+    if (!dragStart) return;
+    imageOffsetX = event.clientX - dragStart.x;
+    imageOffsetY = event.clientY - dragStart.y;
+    updateZoomedImage();
+});
+
+function stopImageDrag() {
+    dragStart = null;
+    zoomedImage.classList.remove("is-dragging");
+}
+
+imageZoomStage.addEventListener("pointerup", stopImageDrag);
+imageZoomStage.addEventListener("pointercancel", stopImageDrag);
+
+
+/* INITIALIZE */
+
+displayCodes();
+
+</script>
+
+</body>
+</html>
