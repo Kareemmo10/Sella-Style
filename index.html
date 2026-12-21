@@ -182,7 +182,7 @@ button, input, textarea, select {
     color: #263247;
 }
 
-/* ADD MODEL FORM */
+/* ADD / EDIT MODEL FORM */
 
 .form-page {
     display: none;
@@ -327,10 +327,27 @@ button, input, textarea, select {
     align-items: center;
     gap: 10px;
     margin-bottom: 30px;
+    flex-wrap: wrap;
 }
 
 .details-actions .back-btn {
     margin-bottom: 0;
+}
+
+.edit-btn {
+    border: 1px solid #202b3c;
+    background: white;
+    color: #202b3c;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.edit-btn:hover {
+    background: #202b3c;
+    color: white;
 }
 
 .delete-btn {
@@ -570,33 +587,154 @@ th {
 @media(max-width: 700px) {
 
     .codes-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .container {
-        padding: 30px 15px;
+        padding: 25px 14px;
+    }
+
+    .header {
+        padding: 14px 15px;
+    }
+
+    .logo {
+        gap: 9px;
+    }
+
+    .logo-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .logo h2 {
+        font-size: 15px;
     }
 
     .details-layout {
         grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .model-image {
-        height: 400px;
+        height: min(90vw, 360px);
     }
 
     .form-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
     }
 
     .page-heading {
         align-items: flex-start;
-        gap: 15px;
+        gap: 14px;
         flex-direction: column;
+        margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .code-card {
+        min-height: 82px;
+    }
+
+    .code-card h3 {
+        font-size: 15px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .details-actions {
+        gap: 8px;
+        margin-bottom: 22px;
+    }
+
+    .details-actions .back-btn,
+    .details-actions .edit-btn,
+    .details-actions .delete-btn {
+        min-height: 44px;
+        padding: 10px 13px;
+    }
+
+    .details-heading h1 {
+        font-size: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    .details-heading p {
+        font-size: 12px;
+    }
+
+    .info-box {
+        padding: 18px;
+    }
+
+    .info-row {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .info-row strong {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        text-align: left;
+    }
+
+    .total {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .toast {
+        right: 15px;
+        bottom: 15px;
+        left: 15px;
+        text-align: center;
     }
 
     .header-label {
         display: none;
+    }
+}
+
+@media(max-width: 420px) {
+    .container {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .logo h2 {
+        font-size: 14px;
+    }
+
+    .logo p {
+        font-size: 9px;
+    }
+
+    .form-card {
+        padding: 16px;
+    }
+
+    .page-heading .primary-btn {
+        width: 100%;
+    }
+
+    .details-actions .back-btn {
+        flex-basis: 100%;
+    }
+
+    .details-actions .edit-btn,
+    .details-actions .delete-btn {
+        flex: 1;
     }
 }
 
@@ -658,19 +796,19 @@ th {
 </main>
 
 
-<!-- ADD MODEL PAGE -->
+<!-- ADD / EDIT MODEL PAGE -->
 
 <main class="container form-page" id="addPage">
 
-    <button class="back-btn" onclick="showHome()">
-        → الرجوع للأكواد
+    <button class="back-btn" onclick="cancelFormPage()">
+        → الرجوع
     </button>
 
     <div class="page-heading">
 
         <div>
-            <h1>إضافة موديل جديد</h1>
-            <p>أدخل بيانات الموديل لحفظه في الكتالوج</p>
+            <h1 id="formPageTitle">إضافة موديل جديد</h1>
+            <p id="formPageSubtitle">أدخل بيانات الموديل لحفظه في الكتالوج</p>
         </div>
 
     </div>
@@ -731,7 +869,7 @@ th {
                     >
 
                     <span class="form-hint">
-                        اختر صورة الموديل من جهازك.
+                        اختر صورة الموديل من جهازك (في وضع التعديل اتركه فارغًا للإبقاء على الصورة الحالية).
                     </span>
 
                     <div class="image-preview" id="imagePreview">
@@ -812,7 +950,7 @@ th {
                     حفظ الموديل
                 </button>
 
-                <button type="button" class="secondary-btn" onclick="showHome()">
+                <button type="button" class="secondary-btn" onclick="cancelFormPage()">
                     إلغاء
                 </button>
 
@@ -832,6 +970,9 @@ th {
     <div class="details-actions">
         <button class="back-btn" onclick="showHome()">
             → الرجوع للأكواد
+        </button>
+        <button class="edit-btn" id="editModelBtn" onclick="startEditCurrentModel()">
+            تعديل الموديل
         </button>
         <button class="delete-btn" id="deleteModelBtn" onclick="deleteCurrentModel()">
             حذف الموديل
@@ -872,6 +1013,8 @@ let models = [];
 let selectedImageDataUrl = "";
 let selectedImageBlob = null;
 let selectedModelId = null;
+let editingModelId = null;
+let currentExistingImageUrl = "";
 
 /* LOAD MODELS FROM SUPABASE */
 
@@ -1041,19 +1184,93 @@ document.getElementById("modelColors").addEventListener("input", renderStockMatr
 document.getElementById("modelSizes").addEventListener("input", renderStockMatrix);
 document.getElementById("stockMatrixWrap").addEventListener("input", updateStockMatrixTotals);
 
-/* SHOW ADD FORM */
+/* FORM RESET & NAVIGATION */
 
-function showAddForm() {
-    hideAllPages();
-    document.getElementById("addPage").style.display = "block";
+function resetModelFormState() {
     document.getElementById("modelForm").reset();
-
+    editingModelId = null;
+    currentExistingImageUrl = "";
     selectedImageDataUrl = "";
     selectedImageBlob = null;
     document.getElementById("modelImage").value = "";
     document.getElementById("previewImg").src = "";
     document.getElementById("imagePreview").style.display = "none";
+    document.getElementById("formPageTitle").textContent = "إضافة موديل جديد";
+    document.getElementById("formPageSubtitle").textContent = "أدخل بيانات الموديل لحفظه في الكتالوج";
+    document.getElementById("saveModelBtn").textContent = "حفظ الموديل";
     renderStockMatrix();
+}
+
+function showAddForm() {
+    hideAllPages();
+    document.getElementById("addPage").style.display = "block";
+    resetModelFormState();
+    window.scrollTo(0, 0);
+}
+
+function cancelFormPage() {
+    const wasEditing = editingModelId;
+    resetModelFormState();
+    if (wasEditing && selectedModelId) {
+        showDetails(selectedModelId);
+    } else {
+        showHome();
+    }
+}
+
+function startEditCurrentModel() {
+    const model = models.find(item => item.id === selectedModelId);
+    if (!model) return;
+
+    hideAllPages();
+    document.getElementById("addPage").style.display = "block";
+
+    editingModelId = model.id;
+    currentExistingImageUrl = model.image || "";
+    selectedImageDataUrl = "";
+    selectedImageBlob = null;
+    document.getElementById("modelImage").value = "";
+
+    document.getElementById("formPageTitle").textContent = `تعديل الموديل ${model.code}`;
+    document.getElementById("formPageSubtitle").textContent = "عدّل البيانات المطلوبة ثم احفظ التغييرات";
+    document.getElementById("saveModelBtn").textContent = "حفظ التعديلات";
+
+    document.getElementById("modelCode").value = model.code || "";
+    document.getElementById("modelName").value = model.name || "";
+    document.getElementById("modelDescription").value = model.description || "";
+    document.getElementById("modelFabric").value = model.fabric || "";
+    document.getElementById("modelWeight").value = model.weight || "";
+
+    const colors = Array.isArray(model.colors) ? model.colors : [];
+    const quantitiesByColor = model.quantitiesByColor || {};
+    const sizesFromQuantities = Object.keys(model.quantities || {});
+    const sizesFromMatrix = Object.values(quantitiesByColor).flatMap(obj => Object.keys(obj || {}));
+    const sizes = [...new Set([...sizesFromQuantities, ...sizesFromMatrix])];
+
+    document.getElementById("modelColors").value = colors.join("، ");
+    document.getElementById("modelSizes").value = sizes.join("، ");
+
+    renderStockMatrix();
+
+    document.querySelectorAll("#stockMatrixWrap .stock-quantity").forEach(input => {
+        const c = input.dataset.color;
+        const s = input.dataset.size;
+        const val = quantitiesByColor?.[c]?.[s];
+        if (val !== undefined && val !== null) {
+            input.value = String(val);
+        }
+    });
+    updateStockMatrixTotals();
+
+    const preview = document.getElementById("imagePreview");
+    const img = document.getElementById("previewImg");
+    if (currentExistingImageUrl) {
+        img.src = currentExistingImageUrl;
+        preview.style.display = "block";
+    } else {
+        img.src = "";
+        preview.style.display = "none";
+    }
 
     window.scrollTo(0, 0);
 }
@@ -1154,7 +1371,7 @@ async function uploadModelImage(code) {
     return data.publicUrl;
 }
 
-/* ADD NEW MODEL */
+/* ADD OR UPDATE MODEL */
 
 document.getElementById("modelForm")
 .addEventListener("submit", async function (e) {
@@ -1169,7 +1386,10 @@ document.getElementById("modelForm")
     const colorsInput = document.getElementById("modelColors").value.trim();
     const sizesInput = document.getElementById("modelSizes").value.trim();
 
-    const exists = models.some(model => model.code.toLowerCase() === code.toLowerCase());
+    const exists = models.some(model =>
+        model.code.toLowerCase() === code.toLowerCase() &&
+        model.id !== editingModelId
+    );
     if (exists) {
         alert("كود الموديل موجود بالفعل، من فضلك أدخل كودًا مختلفًا.");
         return;
@@ -1212,12 +1432,12 @@ document.getElementById("modelForm")
     saveBtn.textContent = "جاري الحفظ...";
 
     try {
-        let imageUrl = "";
+        let imageUrl = editingModelId ? currentExistingImageUrl : "";
         if (selectedImageBlob || document.getElementById("modelImage").files[0]) {
             imageUrl = await uploadModelImage(code);
         }
 
-        const { error } = await sb.from("models").insert({
+        const payload = {
             code,
             name,
             description,
@@ -1227,7 +1447,13 @@ document.getElementById("modelForm")
             colors,
             quantities,
             quantities_by_color: quantitiesByColor
-        });
+        };
+
+        const query = editingModelId
+            ? sb.from("models").update(payload).eq("id", editingModelId)
+            : sb.from("models").insert(payload);
+
+        const { error } = await query;
 
         if (error) {
             if (error.code === "23505") {
@@ -1239,21 +1465,23 @@ document.getElementById("modelForm")
             return;
         }
 
-        this.reset();
-        selectedImageDataUrl = "";
-        selectedImageBlob = null;
-        document.getElementById("previewImg").src = "";
-        document.getElementById("imagePreview").style.display = "none";
+        const wasEditingId = editingModelId;
+        resetModelFormState();
 
         await loadModels();
-        showHome();
-        showToast("تمت إضافة الموديل بنجاح ✓");
+        if (wasEditingId) {
+            showDetails(wasEditingId);
+            showToast("تم تحديث الموديل بنجاح ✓");
+        } else {
+            showHome();
+            showToast("تمت إضافة الموديل بنجاح ✓");
+        }
     } catch (err) {
         console.error(err);
         alert("تعذر رفع صورة الموديل إلى التخزين. تأكد من صلاحيات Bucket.");
     } finally {
         saveBtn.disabled = false;
-        saveBtn.textContent = "حفظ الموديل";
+        saveBtn.textContent = editingModelId ? "حفظ التعديلات" : "حفظ الموديل";
     }
 });
 
