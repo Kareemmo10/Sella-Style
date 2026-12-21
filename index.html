@@ -202,7 +202,7 @@ button, input, textarea, select {
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -210,6 +210,7 @@ button, input, textarea, select {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
 }
 
 .form-group.full {
@@ -249,6 +250,9 @@ button, input, textarea, select {
 }
 
 .stock-matrix-wrap {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
     border: 1px solid #eceef1;
     border-radius: 8px;
@@ -394,7 +398,7 @@ button, input, textarea, select {
 
 .details-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px;
 }
 
@@ -492,6 +496,7 @@ button, input, textarea, select {
     display: flex;
     flex-direction: column;
     gap: 18px;
+    min-width: 0;
 }
 
 .info-box {
@@ -591,6 +596,70 @@ th {
         gap: 12px;
     }
 
+    .stock-matrix-wrap {
+        overflow: visible;
+        border: 0;
+    }
+
+    .stock-matrix {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .stock-matrix thead {
+        display: none;
+    }
+
+    .stock-matrix tbody {
+        display: grid;
+        gap: 10px;
+    }
+
+    .stock-matrix tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px;
+        border: 1px solid #eceef1;
+        border-radius: 8px;
+        background: white;
+    }
+
+    .stock-matrix tbody td {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px;
+        border: 0;
+        border-radius: 6px;
+        background: #f7f8fa;
+        overflow-wrap: anywhere;
+    }
+
+    .stock-matrix tbody td::before {
+        content: attr(data-label);
+        color: #9299a5;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .stock-matrix tbody td:first-child {
+        grid-column: 1 / -1;
+        background: #f1f4f8;
+        font-weight: 700;
+    }
+
+    .stock-matrix input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .stock-matrix-total {
+        white-space: normal;
+    }
+
     .container {
         padding: 25px 14px;
     }
@@ -613,7 +682,7 @@ th {
     }
 
     .details-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 18px;
     }
 
@@ -622,7 +691,7 @@ th {
     }
 
     .form-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
     }
 
@@ -1141,10 +1210,12 @@ function renderStockMatrix() {
         const row = document.createElement("tr");
         const colorCell = document.createElement("td");
         colorCell.textContent = color;
+        colorCell.dataset.label = "اللون";
         row.appendChild(colorCell);
 
         sizes.forEach(size => {
             const cell = document.createElement("td");
+            cell.dataset.label = size;
             const input = document.createElement("input");
             input.className = "stock-quantity";
             input.type = "number";
@@ -1162,6 +1233,7 @@ function renderStockMatrix() {
 
         const totalCell = document.createElement("td");
         totalCell.className = "stock-matrix-total";
+        totalCell.dataset.label = "إجمالي اللون";
         totalCell.textContent = "0 قطعة";
         row.appendChild(totalCell);
         tbody.appendChild(row);
@@ -1516,9 +1588,9 @@ function showDetails(id) {
                         const colorTotal = Object.values(stock).reduce((sum, quantity) => sum + Number(quantity || 0), 0);
                         return `
                             <tr>
-                                <td>${color}</td>
-                                ${sizes.map(size => `<td>${stock[size] || 0} قطعة</td>`).join("")}
-                                <td class="stock-matrix-total">${colorTotal} قطعة</td>
+                                <td data-label="اللون">${color}</td>
+                                ${sizes.map(size => `<td data-label="${size}">${stock[size] || 0} قطعة</td>`).join("")}
+                                <td class="stock-matrix-total" data-label="إجمالي اللون">${colorTotal} قطعة</td>
                             </tr>
                         `;
                     }).join("")}
