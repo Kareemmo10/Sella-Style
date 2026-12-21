@@ -101,6 +101,29 @@ button, input, textarea, select {
     background: #34445d;
 }
 
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #d5dbe3;
+    border-radius: 7px;
+    background: white;
+    color: #202b3c;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.theme-toggle:hover {
+    border-color: #202b3c;
+    background: #f1f4f8;
+}
+
 /* CONTAINER */
 
 .container {
@@ -681,6 +704,157 @@ th {
     z-index: 100;
 }
 
+body.dark-mode {
+    color-scheme: dark;
+    background: #111827;
+    color: #e5e7eb;
+}
+
+body.dark-mode .header,
+body.dark-mode .form-card,
+body.dark-mode .code-card,
+body.dark-mode .search-box input,
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea,
+body.dark-mode .back-btn,
+body.dark-mode .edit-btn,
+body.dark-mode .delete-btn,
+body.dark-mode .auth-btn,
+body.dark-mode .theme-toggle,
+body.dark-mode .model-image,
+body.dark-mode .auth-card,
+body.dark-mode .info-box {
+    background: #1f2937;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+body.dark-mode .logo p,
+body.dark-mode .header-label,
+body.dark-mode .page-heading p,
+body.dark-mode .form-hint,
+body.dark-mode .form-group label,
+body.dark-mode .details-heading p,
+body.dark-mode .info-row span,
+body.dark-mode th,
+body.dark-mode .stock-matrix-empty,
+body.dark-mode .auth-card p,
+body.dark-mode .auth-close {
+    color: #a3adbb;
+}
+
+body.dark-mode .code-card h3 {
+    color: #e5e7eb;
+}
+
+body.dark-mode .code-card:hover,
+body.dark-mode .auth-btn:hover,
+body.dark-mode .theme-toggle:hover,
+body.dark-mode .details-heading span,
+body.dark-mode .color,
+body.dark-mode .total {
+    background: #273449;
+}
+
+body.dark-mode .code-card:hover {
+    border-color: #7aa2f7;
+}
+
+body.dark-mode .primary-btn,
+body.dark-mode .auth-btn.is-admin,
+body.dark-mode .edit-btn:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+body.dark-mode .auth-btn.is-admin {
+    border-color: #3b82f6;
+}
+
+body.dark-mode .primary-btn:hover {
+    background: #2563eb;
+}
+
+body.dark-mode .secondary-btn {
+    background: #374151;
+    color: #e5e7eb;
+}
+
+body.dark-mode .details-heading span,
+body.dark-mode .color {
+    color: #e5e7eb;
+}
+
+body.dark-mode .edit-btn,
+body.dark-mode .stock-matrix-total,
+body.dark-mode .total strong {
+    color: #93c5fd;
+}
+
+body.dark-mode .edit-btn {
+    border-color: #93c5fd;
+}
+
+body.dark-mode .delete-btn {
+    border-color: #f87171;
+    color: #f87171;
+}
+
+body.dark-mode .search-box input,
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    border-color: #374151;
+}
+
+body.dark-mode .search-box input:focus,
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group textarea:focus {
+    border-color: #93c5fd;
+}
+
+body.dark-mode .search-box input::placeholder,
+body.dark-mode .form-group input::placeholder,
+body.dark-mode .form-group textarea::placeholder {
+    color: #8b95a5;
+}
+
+body.dark-mode .stock-matrix-wrap,
+body.dark-mode .image-preview {
+    border-color: #374151;
+}
+
+body.dark-mode .stock-matrix tbody tr {
+    border-color: #374151;
+    background: #1f2937;
+}
+
+body.dark-mode .stock-matrix tbody td {
+    background: #273449;
+    color: #e5e7eb;
+}
+
+body.dark-mode .stock-matrix tbody td:first-child {
+    background: #1b2638;
+}
+
+body.dark-mode .stock-matrix tbody td::before {
+    color: #a3adbb;
+}
+
+body.dark-mode .info-row,
+body.dark-mode th,
+body.dark-mode td {
+    border-bottom-color: #374151;
+}
+
+body.dark-mode .total {
+    color: #e5e7eb;
+}
+
+body.dark-mode .toast {
+    background: #3b82f6;
+}
+
 /* RESPONSIVE */
 
 @media(max-width: 1000px) {
@@ -873,6 +1047,15 @@ th {
     .header-label {
         display: none;
     }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .theme-toggle {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
 }
 
 @media(max-width: 420px) {
@@ -892,6 +1075,15 @@ th {
     .auth-btn {
         padding: 8px 11px;
         font-size: 11px;
+    }
+
+    .theme-toggle {
+        width: 36px;
+        padding: 8px;
+    }
+
+    .theme-toggle-label {
+        display: none;
     }
 
     .form-card {
@@ -935,6 +1127,10 @@ th {
         <div class="header-label">
             نظام إدارة موديلات المصنع
         </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-label">الوضع الداكن</span>
+        </button>
         <button class="auth-btn" id="authToggleBtn" type="button" onclick="handleAuthButtonClick()">
             دخول الإدارة
         </button>
@@ -2098,8 +2294,44 @@ function stopDraggingZoom() {
 zoomedImage.addEventListener("pointerup", stopDraggingZoom);
 zoomedImage.addEventListener("pointercancel", stopDraggingZoom);
 
+function initTheme() {
+    const toggle = document.getElementById("themeToggle");
+    const label = toggle.querySelector(".theme-toggle-label");
+    const icon = toggle.querySelector(".theme-icon");
+
+    function applyTheme(isDark) {
+        document.body.classList.toggle("dark-mode", isDark);
+        toggle.setAttribute("aria-pressed", String(isDark));
+        toggle.setAttribute("aria-label", isDark ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن");
+        label.textContent = isDark ? "الوضع الفاتح" : "الوضع الداكن";
+        icon.textContent = isDark ? "☀" : "☾";
+    }
+
+    let savedTheme = "light";
+    try {
+        savedTheme = window.localStorage.getItem("sella-theme") || "light";
+    } catch (error) {
+        console.error("تعذر قراءة تفضيل المظهر المحفوظ:", error);
+    }
+
+    applyTheme(savedTheme === "dark");
+
+    toggle.addEventListener("click", () => {
+        const isDark = !document.body.classList.contains("dark-mode");
+        applyTheme(isDark);
+
+        try {
+            window.localStorage.setItem("sella-theme", isDark ? "dark" : "light");
+        } catch (error) {
+            console.error("تعذر حفظ تفضيل المظهر:", error);
+            showToast("تعذر حفظ اختيار المظهر على هذا الجهاز");
+        }
+    });
+}
+
 /* INITIAL LOAD */
 
+initTheme();
 initAuth();
 loadModels();
 
