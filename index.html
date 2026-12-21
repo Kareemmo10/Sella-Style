@@ -342,6 +342,33 @@ button, input, textarea, select {
     font-size: 11px;
 }
 
+.weight-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 16px;
+    border-radius: 7px;
+    background: #f1f4f8;
+}
+
+.weight-summary-label {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.weight-summary-hint {
+    margin-top: 4px;
+    color: #9299a5;
+    font-size: 10px;
+}
+
+.weight-summary-value {
+    color: #202b3c;
+    font-size: 14px;
+    text-align: left;
+}
+
 .form-actions {
     display: flex;
     gap: 10px;
@@ -517,16 +544,6 @@ button, input, textarea, select {
     cursor: grabbing;
 }
 
-.image-zoom-toolbar {
-    position: absolute;
-    top: 18px;
-    left: 50%;
-    display: flex;
-    gap: 8px;
-    transform: translateX(-50%);
-}
-
-.image-zoom-toolbar button,
 .image-zoom-close {
     width: 42px;
     height: 42px;
@@ -538,7 +555,6 @@ button, input, textarea, select {
     cursor: pointer;
 }
 
-.image-zoom-toolbar button:hover,
 .image-zoom-close:hover {
     background: rgba(255, 255, 255, 0.25);
 }
@@ -839,6 +855,18 @@ body.dark-mode .stock-matrix tbody td:first-child {
 
 body.dark-mode .stock-matrix tbody td::before {
     color: #a3adbb;
+}
+
+body.dark-mode .weight-summary {
+    background: #273449;
+}
+
+body.dark-mode .weight-summary-hint {
+    color: #a3adbb;
+}
+
+body.dark-mode .weight-summary-value {
+    color: #93c5fd;
 }
 
 body.dark-mode .info-row,
@@ -1267,13 +1295,18 @@ body.dark-mode .toast {
 
                 <div class="form-group">
 
-                    <label>وزن القماش</label>
+                    <label for="modelWeight">وزن القطعة (جرام) *</label>
 
                     <input
-                        type="text"
+                        type="number"
                         id="modelWeight"
-                        placeholder="مثال: 220 جرام"
+                        min="0.01"
+                        step="any"
+                        inputmode="decimal"
+                        placeholder="مثال: 220"
+                        required
                     >
+                    <span class="form-hint">الوزن ده لقطعة واحدة، وإجمالي وزن الموديل يتحسب من الكميات تلقائيًا.</span>
 
                 </div>
 
@@ -1314,6 +1347,16 @@ body.dark-mode .toast {
                     <span class="form-hint">اكتب كمية كل مقاس لكل لون. إجمالي اللون والموديل يتحسب تلقائيًا.</span>
                     <div class="stock-matrix-wrap" id="stockMatrixWrap">
                         <p class="stock-matrix-empty">أدخل الألوان والمقاسات أولًا لعرض جدول الكميات.</p>
+                    </div>
+                </div>
+
+                <div class="form-group full">
+                    <div class="weight-summary" aria-live="polite">
+                        <div>
+                            <div class="weight-summary-label">إجمالي وزن الموديل</div>
+                            <p class="weight-summary-hint" id="weightSummaryHint">أدخل وزن القطعة والكميات لحساب الإجمالي.</p>
+                        </div>
+                        <strong class="weight-summary-value" id="weightSummaryValue">—</strong>
                     </div>
                 </div>
 
@@ -1392,11 +1435,6 @@ body.dark-mode .toast {
 
 <div class="image-zoom-modal" id="imageZoomModal" role="dialog" aria-modal="true" aria-label="عرض صورة الموديل">
     <button class="image-zoom-close" id="closeImageZoom" type="button" aria-label="إغلاق">&times;</button>
-    <div class="image-zoom-toolbar">
-        <button id="zoomOut" type="button" aria-label="تصغير">−</button>
-        <button id="zoomReset" type="button" aria-label="إعادة ضبط التكبير">↺</button>
-        <button id="zoomIn" type="button" aria-label="تكبير">+</button>
-    </div>
     <div class="image-zoom-stage" id="imageZoomStage">
         <img id="zoomedImage" src="" alt="">
     </div>
@@ -1595,6 +1633,48 @@ function parseFormList(value) {
     return [...new Set(value.split(/[,،]/).map(item => item.trim()).filter(Boolean))];
 }
 
+function parseWeightInGrams(value) {
+    let normalized = String(value ?? "")
+        .trim()
+        .replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+        .replace(/٫/g, ".")
+        .replace(/٬/g, "");
+    const match = normalized.match(/[-+]?\d[\d,.]*/);
+    if (!match) return null;
+
+    let amountText = match[0];
+    if (amountText.includes(",")) {
+        if (amountText.includes(".") || /,\d{3}$/.test(amountText)) {
+            amountText = amountText.replace(/,/g, "");
+        } else {
+            amountText = amountText.replace(",", ".");
+        }
+    }
+
+    let grams = Number(amountText);
+    if (/كجم|كيلو|kg/i.test(normalized)) {
+        grams *= 1000;
+    } else if (/مجم|مللي?جرام|mg/i.test(normalized)) {
+        grams /= 1000;
+    }
+
+    return Number.isFinite(grams) && grams > 0 ? grams : null;
+}
+
+function formatWeightNumber(value) {
+    return Number(value.toFixed(2)).toLocaleString("ar-EG", {
+        maximumFractionDigits: 2
+    });
+}
+
+function formatWeightInGrams(grams, includeKilograms = false) {
+    const gramLabel = `${formatWeightNumber(grams)} جرام`;
+    if (includeKilograms && grams >= 1000) {
+        return `${gramLabel} (${formatWeightNumber(grams / 1000)} كجم)`;
+    }
+    return gramLabel;
+}
+
 function renderStockMatrix() {
     const colors = parseFormList(document.getElementById("modelColors").value);
     const sizes = parseFormList(document.getElementById("modelSizes").value)
@@ -1613,6 +1693,7 @@ function renderStockMatrix() {
         message.className = "stock-matrix-empty";
         message.textContent = "أدخل الألوان والمقاسات أولًا لعرض جدول الكميات.";
         wrap.appendChild(message);
+        updateWeightSummary();
         return;
     }
 
@@ -1676,10 +1757,31 @@ function updateStockMatrixTotals() {
             .reduce((sum, input) => sum + (Number(input.value) || 0), 0);
         row.querySelector(".stock-matrix-total").textContent = `${total} قطعة`;
     });
+    updateWeightSummary();
+}
+
+function updateWeightSummary() {
+    const weightPerPiece = parseWeightInGrams(document.getElementById("modelWeight").value);
+    const quantityInputs = [...document.querySelectorAll("#stockMatrixWrap .stock-quantity")];
+    const totalPieces = quantityInputs.reduce((sum, input) => sum + (Number(input.value) || 0), 0);
+    const value = document.getElementById("weightSummaryValue");
+    const hint = document.getElementById("weightSummaryHint");
+
+    if (weightPerPiece === null || quantityInputs.length === 0) {
+        value.textContent = "—";
+        hint.textContent = quantityInputs.length === 0
+            ? "أدخل الألوان والمقاسات والكميات أولًا."
+            : "أدخل وزن القطعة بالجرام لحساب الإجمالي.";
+        return;
+    }
+
+    value.textContent = formatWeightInGrams(weightPerPiece * totalPieces, true);
+    hint.textContent = `${formatWeightInGrams(weightPerPiece)} × ${formatWeightNumber(totalPieces)} قطعة`;
 }
 
 document.getElementById("modelColors").addEventListener("input", renderStockMatrix);
 document.getElementById("modelSizes").addEventListener("input", renderStockMatrix);
+document.getElementById("modelWeight").addEventListener("input", updateWeightSummary);
 document.getElementById("stockMatrixWrap").addEventListener("input", updateStockMatrixTotals);
 
 /* FORM RESET & NAVIGATION */
@@ -1745,7 +1847,8 @@ function startEditCurrentModel() {
     document.getElementById("modelName").value = model.name || "";
     document.getElementById("modelDescription").value = model.description || "";
     document.getElementById("modelFabric").value = model.fabric || "";
-    document.getElementById("modelWeight").value = model.weight || "";
+    const weightPerPiece = parseWeightInGrams(model.weight);
+    document.getElementById("modelWeight").value = weightPerPiece === null ? "" : String(weightPerPiece);
 
     const colors = Array.isArray(model.colors) ? model.colors : [];
     const quantitiesByColor = model.quantitiesByColor || {};
@@ -1894,9 +1997,17 @@ document.getElementById("modelForm")
     const name = document.getElementById("modelName").value.trim();
     const description = document.getElementById("modelDescription").value.trim();
     const fabric = document.getElementById("modelFabric").value.trim();
-    const weight = document.getElementById("modelWeight").value.trim();
+    const weightPerPiece = parseWeightInGrams(document.getElementById("modelWeight").value);
     const colorsInput = document.getElementById("modelColors").value.trim();
     const sizesInput = document.getElementById("modelSizes").value.trim();
+
+    if (weightPerPiece === null) {
+        alert("أدخل وزن القطعة بالجرام، ويجب أن يكون أكبر من صفر.");
+        document.getElementById("modelWeight").focus();
+        return;
+    }
+
+    const weight = String(weightPerPiece);
 
     const exists = models.some(model =>
         model.code.toLowerCase() === code.toLowerCase() &&
@@ -2010,6 +2121,8 @@ function showDetails(id) {
 
     const quantities = model.quantities || {};
     const total = Object.values(quantities).reduce((sum, quantity) => sum + Number(quantity || 0), 0);
+    const weightPerPiece = parseWeightInGrams(model.weight);
+    const totalModelWeight = weightPerPiece === null ? null : weightPerPiece * total;
     const sizes = Object.keys(quantities);
     const quantitiesByColor = model.quantitiesByColor;
     const hasColorStock = quantitiesByColor && Object.keys(quantitiesByColor).length;
@@ -2075,8 +2188,12 @@ function showDetails(id) {
                         <strong>${model.fabric || "-"}</strong>
                     </div>
                     <div class="info-row">
-                        <span>وزن القماش</span>
-                        <strong>${model.weight || "-"}</strong>
+                        <span>وزن القطعة</span>
+                        <strong>${weightPerPiece === null ? model.weight || "-" : formatWeightInGrams(weightPerPiece)}</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>إجمالي وزن الموديل</span>
+                        <strong>${totalModelWeight === null ? "-" : formatWeightInGrams(totalModelWeight, true)}</strong>
                     </div>
                 </div>
 
@@ -2174,9 +2291,6 @@ const zoomModal = document.getElementById("imageZoomModal");
 const zoomStage = document.getElementById("imageZoomStage");
 const zoomedImage = document.getElementById("zoomedImage");
 const closeZoomBtn = document.getElementById("closeImageZoom");
-const zoomInBtn = document.getElementById("zoomIn");
-const zoomOutBtn = document.getElementById("zoomOut");
-const zoomResetBtn = document.getElementById("zoomReset");
 
 let zoomScale = 1;
 let zoomTranslateX = 0;
@@ -2184,6 +2298,13 @@ let zoomTranslateY = 0;
 let isDraggingZoom = false;
 let dragStartX = 0;
 let dragStartY = 0;
+let pinchStartDistance = 0;
+let pinchStartScale = 1;
+let pinchStartTranslateX = 0;
+let pinchStartTranslateY = 0;
+let pinchStartMidpointX = 0;
+let pinchStartMidpointY = 0;
+const activeZoomPointers = new Map();
 
 function applyZoomTransform() {
     zoomedImage.style.transform =
@@ -2194,6 +2315,8 @@ function resetZoom() {
     zoomScale = 1;
     zoomTranslateX = 0;
     zoomTranslateY = 0;
+    activeZoomPointers.clear();
+    stopDraggingZoom();
     applyZoomTransform();
 }
 
@@ -2236,25 +2359,10 @@ document.addEventListener("keydown", function (event) {
     }
 });
 
-zoomInBtn.addEventListener("click", () => {
-    zoomScale = Math.min(4, Number((zoomScale + 0.35).toFixed(2)));
-    applyZoomTransform();
-});
-
-zoomOutBtn.addEventListener("click", () => {
-    zoomScale = Math.max(1, Number((zoomScale - 0.35).toFixed(2)));
-    if (zoomScale === 1) {
-        zoomTranslateX = 0;
-        zoomTranslateY = 0;
-    }
-    applyZoomTransform();
-});
-
-zoomResetBtn.addEventListener("click", resetZoom);
 closeZoomBtn.addEventListener("click", closeImageZoom);
 
 zoomModal.addEventListener("click", (event) => {
-    if (event.target === zoomModal || event.target === zoomStage) {
+    if (event.target === zoomModal) {
         closeImageZoom();
     }
 });
@@ -2270,29 +2378,98 @@ zoomStage.addEventListener("wheel", (event) => {
     applyZoomTransform();
 }, { passive: false });
 
-zoomedImage.addEventListener("pointerdown", (event) => {
-    if (zoomScale <= 1) return;
-    isDraggingZoom = true;
-    dragStartX = event.clientX - zoomTranslateX;
-    dragStartY = event.clientY - zoomTranslateY;
-    zoomedImage.classList.add("is-dragging");
-    zoomedImage.setPointerCapture(event.pointerId);
-});
-
-zoomedImage.addEventListener("pointermove", (event) => {
-    if (!isDraggingZoom) return;
-    zoomTranslateX = event.clientX - dragStartX;
-    zoomTranslateY = event.clientY - dragStartY;
-    applyZoomTransform();
-});
-
 function stopDraggingZoom() {
     isDraggingZoom = false;
     zoomedImage.classList.remove("is-dragging");
 }
 
-zoomedImage.addEventListener("pointerup", stopDraggingZoom);
-zoomedImage.addEventListener("pointercancel", stopDraggingZoom);
+function startDraggingZoom(pointer) {
+    isDraggingZoom = true;
+    dragStartX = pointer.x - zoomTranslateX;
+    dragStartY = pointer.y - zoomTranslateY;
+    zoomedImage.classList.add("is-dragging");
+}
+
+function getPointerMidpoint(first, second) {
+    return {
+        x: (first.x + second.x) / 2,
+        y: (first.y + second.y) / 2
+    };
+}
+
+function beginPinchZoom() {
+    const [first, second] = [...activeZoomPointers.values()];
+    pinchStartDistance = Math.hypot(second.x - first.x, second.y - first.y);
+    if (pinchStartDistance === 0) return;
+
+    const midpoint = getPointerMidpoint(first, second);
+    const stageRect = zoomStage.getBoundingClientRect();
+    pinchStartScale = zoomScale;
+    pinchStartTranslateX = zoomTranslateX;
+    pinchStartTranslateY = zoomTranslateY;
+    pinchStartMidpointX = midpoint.x - (stageRect.left + stageRect.width / 2);
+    pinchStartMidpointY = midpoint.y - (stageRect.top + stageRect.height / 2);
+    stopDraggingZoom();
+}
+
+function finishZoomPointer(event) {
+    activeZoomPointers.delete(event.pointerId);
+
+    if (activeZoomPointers.size >= 2) {
+        beginPinchZoom();
+    } else if (activeZoomPointers.size === 1 && zoomScale > 1) {
+        startDraggingZoom(activeZoomPointers.values().next().value);
+    } else {
+        stopDraggingZoom();
+    }
+}
+
+zoomStage.addEventListener("pointerdown", (event) => {
+    activeZoomPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    zoomStage.setPointerCapture(event.pointerId);
+
+    if (activeZoomPointers.size >= 2) {
+        beginPinchZoom();
+    } else if (activeZoomPointers.size === 1 && zoomScale > 1) {
+        startDraggingZoom(activeZoomPointers.get(event.pointerId));
+    }
+});
+
+zoomStage.addEventListener("pointermove", (event) => {
+    if (!activeZoomPointers.has(event.pointerId)) return;
+    activeZoomPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (activeZoomPointers.size >= 2) {
+        const [first, second] = [...activeZoomPointers.values()];
+        const distance = Math.hypot(second.x - first.x, second.y - first.y);
+        if (pinchStartDistance === 0) return;
+
+        zoomScale = Math.min(4, Math.max(1, pinchStartScale * distance / pinchStartDistance));
+        const midpoint = getPointerMidpoint(first, second);
+        const stageRect = zoomStage.getBoundingClientRect();
+        const midpointX = midpoint.x - (stageRect.left + stageRect.width / 2);
+        const midpointY = midpoint.y - (stageRect.top + stageRect.height / 2);
+
+        if (zoomScale === 1) {
+            zoomTranslateX = 0;
+            zoomTranslateY = 0;
+        } else {
+            zoomTranslateX = midpointX - (pinchStartMidpointX - pinchStartTranslateX) * zoomScale / pinchStartScale;
+            zoomTranslateY = midpointY - (pinchStartMidpointY - pinchStartTranslateY) * zoomScale / pinchStartScale;
+        }
+        applyZoomTransform();
+        return;
+    }
+
+    if (isDraggingZoom) {
+        zoomTranslateX = event.clientX - dragStartX;
+        zoomTranslateY = event.clientY - dragStartY;
+        applyZoomTransform();
+    }
+});
+
+zoomStage.addEventListener("pointerup", finishZoomPointer);
+zoomStage.addEventListener("pointercancel", finishZoomPointer);
 
 function initTheme() {
     const toggle = document.getElementById("themeToggle");
