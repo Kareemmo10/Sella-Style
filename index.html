@@ -8,6 +8,7 @@
 <title>كتالوج موديلات المصنع</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 
@@ -109,6 +110,11 @@ button, input, textarea, select {
 
 .primary-btn:hover {
     background: #34445d;
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .secondary-btn {
@@ -628,7 +634,7 @@ th {
 
         <div>
             <h1>أكواد الموديلات</h1>
-            <p id="modelsCount">جميع موديلات المصنع</p>
+            <p id="modelsCount">جاري تحميل الموديلات...</p>
         </div>
 
         <button class="primary-btn" onclick="showAddForm()">
@@ -802,7 +808,7 @@ th {
 
             <div class="form-actions">
 
-                <button type="submit" class="primary-btn">
+                <button type="submit" class="primary-btn" id="saveModelBtn">
                     حفظ الموديل
                 </button>
 
@@ -827,7 +833,7 @@ th {
         <button class="back-btn" onclick="showHome()">
             → الرجوع للأكواد
         </button>
-        <button class="delete-btn" onclick="deleteCurrentModel()">
+        <button class="delete-btn" id="deleteModelBtn" onclick="deleteCurrentModel()">
             حذف الموديل
         </button>
     </div>
@@ -854,147 +860,96 @@ th {
 
 <script>
 
-/* DEFAULT DATA */
+/* SUPABASE CLIENT */
 
-const defaultModels = [
+const SUPABASE_URL = "https://rtmwxdgueqbcutneinis.supabase.co";
+const SUPABASE_KEY = "sb_publishable_H71J3XzGYLm9Afilj3fE4Q_NNBZBMny";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    {
-        id: 1,
-        code: "MD-001",
-        name: "تيشيرت قطن أساسي",
-        description: "تيشيرت مصنوع من القطن عالي الجودة.",
-        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900",
-        fabric: "قطن 100%",
-        weight: "220 جرام",
-        colors: ["أسود", "أبيض", "كحلي"],
-        quantities: {
-            S: 50,
-            M: 100,
-            L: 120,
-            XL: 80,
-            XXL: 40
-        }
-    },
+const STORAGE_BUCKET = "model-images";
 
-    {
-        id: 2,
-        code: "MD-002",
-        name: "تيشيرت أوفر سايز",
-        description: "تيشيرت بتصميم واسع وعصري.",
-        image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900",
-        fabric: "قطن",
-        weight: "240 جرام",
-        colors: ["أسود", "رمادي"],
-        quantities: {
-            M: 60,
-            L: 90,
-            XL: 50
-        }
-    },
+let models = [];
+let selectedImageDataUrl = "";
+let selectedImageBlob = null;
+let selectedModelId = null;
 
-    {
-        id: 3,
-        code: "MD-003",
-        name: "هودي كلاسيك",
-        description: "هودي بتصميم كلاسيكي وخامة مريحة.",
-        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900",
-        fabric: "قطن مبطن",
-        weight: "300 جرام",
-        colors: ["أسود", "بيج"],
-        quantities: {
-            M: 30,
-            L: 60,
-            XL: 40
-        }
+/* LOAD MODELS FROM SUPABASE */
+
+async function loadModels() {
+    document.getElementById("modelsCount").textContent = "جاري تحميل الموديلات...";
+
+    const { data, error } = await sb
+        .from("models")
+        .select("*")
+        .order("id", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        document.getElementById("modelsCount").textContent = "تعذر تحميل الموديلات";
+        showToast("تعذر تحميل الموديلات من قاعدة البيانات");
+        return;
     }
 
-];
+    models = (data || []).map(row => ({
+        id: row.id,
+        code: row.code,
+        name: row.name,
+        description: row.description || "",
+        image: row.image_url || "",
+        fabric: row.fabric || "",
+        weight: row.weight || "",
+        colors: Array.isArray(row.colors) ? row.colors : [],
+        quantities: row.quantities && typeof row.quantities === "object" ? row.quantities : {},
+        quantitiesByColor: row.quantities_by_color && typeof row.quantities_by_color === "object"
+            ? row.quantities_by_color
+            : {}
+    }));
 
-
-/* LOAD DATA FROM LOCAL STORAGE */
-
-let models = JSON.parse(localStorage.getItem("factoryModels"));
-
-if (!models) {
-
-    models = defaultModels;
-
-    saveModels();
-
+    displayCodes();
 }
-
-
-/* SAVE DATA */
-
-function saveModels() {
-
-    localStorage.setItem(
-        "factoryModels",
-        JSON.stringify(models)
-    );
-
-}
-
 
 /* DISPLAY CODES */
 
 function displayCodes(data = models) {
-
     const grid = document.getElementById("codesGrid");
-
     grid.innerHTML = "";
 
-    document.getElementById("modelsCount").textContent =
-        `عدد الموديلات: ${data.length}`;
+    document.getElementById("modelsCount").textContent = `عدد الموديلات: ${data.length}`;
 
     if (data.length === 0) {
-
         grid.innerHTML = `
             <div style="grid-column:1/-1;text-align:center;padding:50px;color:#999">
-                لا توجد موديلات بهذا الكود
+                لا توجد موديلات مسجلة بعد
             </div>
         `;
-
         return;
-
     }
 
     data.forEach(model => {
-
         const card = document.createElement("div");
-
         card.className = "code-card";
 
         const title = document.createElement("h3");
-
         title.textContent = model.code;
 
         card.appendChild(title);
-
         card.onclick = () => showDetails(model.id);
 
         grid.appendChild(card);
-
     });
-
 }
-
 
 /* SEARCH */
 
 document.getElementById("searchInput")
-.addEventListener("input", function() {
-
+.addEventListener("input", function () {
     const value = this.value.trim().toLowerCase();
-
     const filtered = models.filter(model =>
-        model.code.toLowerCase().includes(value)
+        model.code.toLowerCase().includes(value) ||
+        model.name.toLowerCase().includes(value)
     );
-
     displayCodes(filtered);
-
 });
-
 
 /* COLOR AND SIZE STOCK MATRIX */
 
@@ -1086,37 +1041,28 @@ document.getElementById("modelColors").addEventListener("input", renderStockMatr
 document.getElementById("modelSizes").addEventListener("input", renderStockMatrix);
 document.getElementById("stockMatrixWrap").addEventListener("input", updateStockMatrixTotals);
 
-
 /* SHOW ADD FORM */
 
 function showAddForm() {
-
     hideAllPages();
-
     document.getElementById("addPage").style.display = "block";
-
     document.getElementById("modelForm").reset();
 
-    selectedImage = "";
+    selectedImageDataUrl = "";
+    selectedImageBlob = null;
     document.getElementById("modelImage").value = "";
     document.getElementById("previewImg").src = "";
     document.getElementById("imagePreview").style.display = "none";
     renderStockMatrix();
 
     window.scrollTo(0, 0);
-
 }
-
 
 /* IMAGE UPLOAD & PREVIEW */
 
-let selectedImage = "";
-
 document.getElementById("modelImage")
-.addEventListener("change", function() {
-
+.addEventListener("change", function () {
     const file = this.files[0];
-
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
@@ -1133,13 +1079,10 @@ document.getElementById("modelImage")
 
     const reader = new FileReader();
 
-    reader.onload = function(event) {
-
+    reader.onload = function (event) {
         const image = new Image();
 
-        image.onload = function() {
-
-            // تصغير وضغط الصورة لتقليل مساحة التخزين
+        image.onload = function () {
             const canvas = document.createElement("canvas");
             const maxDimension = 1200;
 
@@ -1158,78 +1101,79 @@ document.getElementById("modelImage")
             const context = canvas.getContext("2d");
             context.drawImage(image, 0, 0, width, height);
 
-            selectedImage = canvas.toDataURL("image/jpeg", 0.75);
+            selectedImageDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            canvas.toBlob(blob => {
+                selectedImageBlob = blob;
+            }, "image/jpeg", 0.78);
 
             const preview = document.getElementById("imagePreview");
             const img = document.getElementById("previewImg");
 
-            img.src = selectedImage;
+            img.src = selectedImageDataUrl;
             preview.style.display = "block";
-
         };
 
-        image.onerror = function() {
+        image.onerror = function () {
             alert("تعذر قراءة الصورة، جرب صورة أخرى.");
-            selectedImage = "";
+            selectedImageDataUrl = "";
+            selectedImageBlob = null;
             document.getElementById("modelImage").value = "";
         };
 
         image.src = event.target.result;
-
     };
 
     reader.readAsDataURL(file);
-
 });
 
+/* UPLOAD IMAGE TO SUPABASE STORAGE */
+
+async function uploadModelImage(code) {
+    const fileInput = document.getElementById("modelImage");
+    const rawFile = fileInput.files[0];
+    const uploadBody = selectedImageBlob || rawFile;
+
+    if (!uploadBody) return "";
+
+    const safeCode = code.toLowerCase().replace(/[^a-z0-9-_]/g, "-");
+    const filePath = `${safeCode}-${Date.now()}.jpg`;
+
+    const { error } = await sb.storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, uploadBody, {
+            contentType: "image/jpeg",
+            upsert: false
+        });
+
+    if (error) {
+        console.error("Storage upload error:", error);
+        throw error;
+    }
+
+    const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+    return data.publicUrl;
+}
 
 /* ADD NEW MODEL */
 
 document.getElementById("modelForm")
-.addEventListener("submit", function(e) {
-
+.addEventListener("submit", async function (e) {
     e.preventDefault();
 
-    const code = document.getElementById("modelCode")
-        .value.trim().toUpperCase();
+    const saveBtn = document.getElementById("saveModelBtn");
+    const code = document.getElementById("modelCode").value.trim().toUpperCase();
+    const name = document.getElementById("modelName").value.trim();
+    const description = document.getElementById("modelDescription").value.trim();
+    const fabric = document.getElementById("modelFabric").value.trim();
+    const weight = document.getElementById("modelWeight").value.trim();
+    const colorsInput = document.getElementById("modelColors").value.trim();
+    const sizesInput = document.getElementById("modelSizes").value.trim();
 
-    const name = document.getElementById("modelName")
-        .value.trim();
-
-    const description = document.getElementById("modelDescription")
-        .value.trim();
-
-    const image = selectedImage;
-
-    const fabric = document.getElementById("modelFabric")
-        .value.trim();
-
-    const weight = document.getElementById("modelWeight")
-        .value.trim();
-
-    const colorsInput = document.getElementById("modelColors")
-        .value.trim();
-
-    const sizesInput = document.getElementById("modelSizes")
-        .value.trim();
-
-
-    // CHECK DUPLICATE CODE
-
-    const exists = models.some(model =>
-        model.code.toLowerCase() === code.toLowerCase()
-    );
-
+    const exists = models.some(model => model.code.toLowerCase() === code.toLowerCase());
     if (exists) {
-
         alert("كود الموديل موجود بالفعل، من فضلك أدخل كودًا مختلفًا.");
-
         return;
-
     }
-
-
-    // COLORS
 
     const colors = parseFormList(colorsInput);
     const sizes = parseFormList(sizesInput).map(size => size.toUpperCase());
@@ -1264,85 +1208,71 @@ document.getElementById("modelForm")
         }
     }
 
-
-    // CREATE MODEL
-
-    const newModel = {
-
-        id: Date.now(),
-
-        code,
-
-        name,
-
-        description,
-
-        image,
-
-        fabric,
-
-        weight,
-
-        colors,
-
-        quantitiesByColor,
-
-        quantities
-
-    };
-
-
-    // SAVE MODEL
-
-    models.push(newModel);
+    saveBtn.disabled = true;
+    saveBtn.textContent = "جاري الحفظ...";
 
     try {
-        saveModels();
-    } catch (error) {
-        models.pop();
-        alert("مساحة التخزين في المتصفح غير كافية لحفظ الصورة. جرّب صورة أصغر.");
-        return;
+        let imageUrl = "";
+        if (selectedImageBlob || document.getElementById("modelImage").files[0]) {
+            imageUrl = await uploadModelImage(code);
+        }
+
+        const { error } = await sb.from("models").insert({
+            code,
+            name,
+            description,
+            image_url: imageUrl,
+            fabric,
+            weight,
+            colors,
+            quantities,
+            quantities_by_color: quantitiesByColor
+        });
+
+        if (error) {
+            if (error.code === "23505") {
+                alert("كود الموديل موجود بالفعل في قاعدة البيانات.");
+            } else {
+                console.error(error);
+                alert("حدث خطأ أثناء حفظ الموديل في قاعدة البيانات.");
+            }
+            return;
+        }
+
+        this.reset();
+        selectedImageDataUrl = "";
+        selectedImageBlob = null;
+        document.getElementById("previewImg").src = "";
+        document.getElementById("imagePreview").style.display = "none";
+
+        await loadModels();
+        showHome();
+        showToast("تمت إضافة الموديل بنجاح ✓");
+    } catch (err) {
+        console.error(err);
+        alert("تعذر رفع صورة الموديل إلى التخزين. تأكد من صلاحيات Bucket.");
+    } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "حفظ الموديل";
     }
-
-
-    // RESET & RETURN
-
-    this.reset();
-    selectedImage = "";
-    document.getElementById("previewImg").src = "";
-    document.getElementById("imagePreview").style.display = "none";
-
-    showHome();
-
-    displayCodes();
-
-    showToast("تمت إضافة الموديل بنجاح ✓");
-
 });
-
 
 /* SHOW DETAILS */
 
-let selectedModelId = null;
-
 function showDetails(id) {
-
     const model = models.find(item => item.id === id);
-
     if (!model) return;
 
     selectedModelId = id;
-
     hideAllPages();
-
     document.getElementById("detailsPage").style.display = "block";
 
     const quantities = model.quantities || {};
-    const total = Object.values(quantities)
-        .reduce((sum, quantity) => sum + quantity, 0);
+    const total = Object.values(quantities).reduce((sum, quantity) => sum + Number(quantity || 0), 0);
     const sizes = Object.keys(quantities);
     const quantitiesByColor = model.quantitiesByColor;
     const hasColorStock = quantitiesByColor && Object.keys(quantitiesByColor).length;
+
     const stockTable = hasColorStock
         ? `
             <table class="stock-matrix">
@@ -1355,7 +1285,7 @@ function showDetails(id) {
                 </thead>
                 <tbody>
                     ${Object.entries(quantitiesByColor).map(([color, stock]) => {
-                        const colorTotal = Object.values(stock).reduce((sum, quantity) => sum + quantity, 0);
+                        const colorTotal = Object.values(stock).reduce((sum, quantity) => sum + Number(quantity || 0), 0);
                         return `
                             <tr>
                                 <td>${color}</td>
@@ -1378,282 +1308,246 @@ function showDetails(id) {
             </table>
         `;
 
-    const image = model.image ||
-        "https://placehold.co/800x800?text=No+Image";
+    const image = model.image || "https://placehold.co/800x800?text=No+Image";
 
     document.getElementById("detailsContent").innerHTML = `
-
         <div class="details-heading">
-
             <span>${model.code}</span>
-
             <h1>${model.name}</h1>
-
             <p>${model.description || "لا يوجد وصف لهذا الموديل."}</p>
-
         </div>
 
         <div class="details-layout">
-
             <div class="model-image">
-
                 <img class="zoomable-image" src="${image}" alt="${model.name}" tabindex="0" role="button" aria-label="تكبير صورة ${model.name}">
-
             </div>
 
             <div class="information">
-
                 <div class="info-box">
-
                     <h3>مواصفات الموديل</h3>
-
                     <div class="info-row">
                         <span>كود الموديل</span>
                         <strong>${model.code}</strong>
                     </div>
-
                     <div class="info-row">
                         <span>نوع القماش</span>
                         <strong>${model.fabric || "-"}</strong>
                     </div>
-
                     <div class="info-row">
                         <span>وزن القماش</span>
                         <strong>${model.weight || "-"}</strong>
                     </div>
-
                 </div>
 
                 <div class="info-box">
-
                     <h3>الألوان المتاحة</h3>
-
                     <div class="colors">
-
                         ${(model.colors || []).map(color => `
                             <span class="color">${color}</span>
                         `).join("") || "لا توجد ألوان مسجلة"}
-
                     </div>
-
                 </div>
 
                 <div class="info-box">
-
                     <h3>المقاسات والكميات</h3>
-
                     <div class="stock-matrix-wrap">${stockTable}</div>
-
                     <div class="total">
-
                         <span>إجمالي القطع</span>
-
                         <strong>${total} قطعة</strong>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
     `;
 
     window.scrollTo(0, 0);
-
 }
-
 
 /* DELETE MODEL */
 
-function deleteCurrentModel() {
-    const modelIndex = models.findIndex(item => item.id === selectedModelId);
-    if (modelIndex === -1) return;
+async function deleteCurrentModel() {
+    const model = models.find(item => item.id === selectedModelId);
+    if (!model) return;
 
-    const model = models[modelIndex];
     const confirmed = confirm(`هل أنت متأكد من حذف الموديل ${model.code}؟ لا يمكن التراجع عن هذا الإجراء.`);
     if (!confirmed) return;
 
-    models.splice(modelIndex, 1);
+    const deleteBtn = document.getElementById("deleteModelBtn");
+    deleteBtn.disabled = true;
 
-    try {
-        saveModels();
-    } catch (error) {
-        models.splice(modelIndex, 0, model);
-        alert("تعذر حفظ الحذف. لم يتم حذف الموديل.");
+    const { error } = await sb.from("models").delete().eq("id", model.id);
+
+    deleteBtn.disabled = false;
+
+    if (error) {
+        console.error(error);
+        alert("تعذر حذف الموديل من قاعدة البيانات.");
         return;
     }
 
     selectedModelId = null;
+    await loadModels();
     showHome();
     showToast("تم حذف الموديل بنجاح ✓");
 }
 
-
 /* PAGE NAVIGATION */
 
 function hideAllPages() {
-
     document.getElementById("homePage").style.display = "none";
-
     document.getElementById("addPage").style.display = "none";
-
     document.getElementById("detailsPage").style.display = "none";
-
 }
-
 
 function showHome() {
-
     hideAllPages();
-
     document.getElementById("homePage").style.display = "block";
-
     document.getElementById("searchInput").value = "";
-
     displayCodes();
-
     window.scrollTo(0, 0);
-
 }
-
 
 /* TOAST MESSAGE */
 
+let toastTimeoutId = null;
+
 function showToast(message) {
-
     const toast = document.getElementById("toast");
-
     toast.textContent = message;
-
     toast.style.display = "block";
 
-    setTimeout(() => {
-
+    clearTimeout(toastTimeoutId);
+    toastTimeoutId = setTimeout(() => {
         toast.style.display = "none";
-
     }, 3000);
-
 }
 
+/* IMAGE ZOOM & PAN MODAL */
 
-/* IMAGE ZOOM VIEWER */
-
-const imageZoomModal = document.getElementById("imageZoomModal");
+const zoomModal = document.getElementById("imageZoomModal");
+const zoomStage = document.getElementById("imageZoomStage");
 const zoomedImage = document.getElementById("zoomedImage");
-const imageZoomStage = document.getElementById("imageZoomStage");
-let zoomLevel = 1;
-let imageOffsetX = 0;
-let imageOffsetY = 0;
-let dragStart = null;
-let previousFocusedElement = null;
-let previousBodyOverflow = "";
+const closeZoomBtn = document.getElementById("closeImageZoom");
+const zoomInBtn = document.getElementById("zoomIn");
+const zoomOutBtn = document.getElementById("zoomOut");
+const zoomResetBtn = document.getElementById("zoomReset");
 
-function updateZoomedImage() {
+let zoomScale = 1;
+let zoomTranslateX = 0;
+let zoomTranslateY = 0;
+let isDraggingZoom = false;
+let dragStartX = 0;
+let dragStartY = 0;
+
+function applyZoomTransform() {
     zoomedImage.style.transform =
-        `translate(${imageOffsetX}px, ${imageOffsetY}px) scale(${zoomLevel})`;
+        `translate(${zoomTranslateX}px, ${zoomTranslateY}px) scale(${zoomScale})`;
 }
 
-function openImageZoom(image) {
-    if (!image.src) return;
+function resetZoom() {
+    zoomScale = 1;
+    zoomTranslateX = 0;
+    zoomTranslateY = 0;
+    applyZoomTransform();
+}
 
-    previousFocusedElement = image;
-    previousBodyOverflow = document.body.style.overflow;
-    zoomedImage.src = image.src;
-    zoomedImage.alt = image.alt || "صورة الموديل";
-    zoomLevel = 1;
-    imageOffsetX = 0;
-    imageOffsetY = 0;
-    updateZoomedImage();
-    imageZoomModal.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-    document.getElementById("closeImageZoom").focus();
+function openImageZoom(src, alt = "") {
+    if (!src) return;
+    zoomedImage.src = src;
+    zoomedImage.alt = alt;
+    resetZoom();
+    zoomModal.classList.add("is-open");
 }
 
 function closeImageZoom() {
-    imageZoomModal.classList.remove("is-open");
-    document.body.style.overflow = previousBodyOverflow;
+    zoomModal.classList.remove("is-open");
     zoomedImage.src = "";
-    if (previousFocusedElement) previousFocusedElement.focus();
+    resetZoom();
 }
 
-function changeZoom(amount) {
-    zoomLevel = Math.min(5, Math.max(1, zoomLevel + amount));
-    if (zoomLevel === 1) {
-        imageOffsetX = 0;
-        imageOffsetY = 0;
-    }
-    updateZoomedImage();
-}
-
-document.addEventListener("click", function(event) {
-    const image = event.target.closest(".zoomable-image");
-    if (image) openImageZoom(image);
+document.addEventListener("click", function (event) {
+    const target = event.target.closest(".zoomable-image");
+    if (!target || !target.src) return;
+    openImageZoom(target.src, target.alt);
 });
 
-document.addEventListener("keydown", function(event) {
-    const image = event.target.closest?.(".zoomable-image");
-    if (image && (event.key === "Enter" || event.key === " ")) {
-        event.preventDefault();
-        openImageZoom(image);
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && zoomModal.classList.contains("is-open")) {
+        closeImageZoom();
+        return;
     }
 
-    if (event.key === "Escape" && imageZoomModal.classList.contains("is-open")) {
+    const activeZoomable = document.activeElement?.closest?.(".zoomable-image");
+    if (activeZoomable && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        openImageZoom(activeZoomable.src, activeZoomable.alt);
+    }
+});
+
+zoomInBtn.addEventListener("click", () => {
+    zoomScale = Math.min(4, Number((zoomScale + 0.35).toFixed(2)));
+    applyZoomTransform();
+});
+
+zoomOutBtn.addEventListener("click", () => {
+    zoomScale = Math.max(1, Number((zoomScale - 0.35).toFixed(2)));
+    if (zoomScale === 1) {
+        zoomTranslateX = 0;
+        zoomTranslateY = 0;
+    }
+    applyZoomTransform();
+});
+
+zoomResetBtn.addEventListener("click", resetZoom);
+closeZoomBtn.addEventListener("click", closeImageZoom);
+
+zoomModal.addEventListener("click", (event) => {
+    if (event.target === zoomModal || event.target === zoomStage) {
         closeImageZoom();
     }
 });
 
-document.getElementById("closeImageZoom").addEventListener("click", closeImageZoom);
-document.getElementById("zoomIn").addEventListener("click", () => changeZoom(0.5));
-document.getElementById("zoomOut").addEventListener("click", () => changeZoom(-0.5));
-document.getElementById("zoomReset").addEventListener("click", () => {
-    zoomLevel = 1;
-    imageOffsetX = 0;
-    imageOffsetY = 0;
-    updateZoomedImage();
-});
-
-imageZoomModal.addEventListener("click", function(event) {
-    if (event.target === imageZoomModal) closeImageZoom();
-});
-
-imageZoomStage.addEventListener("wheel", function(event) {
+zoomStage.addEventListener("wheel", (event) => {
     event.preventDefault();
-    changeZoom(event.deltaY < 0 ? 0.25 : -0.25);
+    const delta = event.deltaY < 0 ? 0.25 : -0.25;
+    zoomScale = Math.min(4, Math.max(1, Number((zoomScale + delta).toFixed(2))));
+    if (zoomScale === 1) {
+        zoomTranslateX = 0;
+        zoomTranslateY = 0;
+    }
+    applyZoomTransform();
 }, { passive: false });
 
-imageZoomStage.addEventListener("pointerdown", function(event) {
-    if (zoomLevel <= 1) return;
-    dragStart = {
-        x: event.clientX - imageOffsetX,
-        y: event.clientY - imageOffsetY
-    };
-    imageZoomStage.setPointerCapture(event.pointerId);
+zoomedImage.addEventListener("pointerdown", (event) => {
+    if (zoomScale <= 1) return;
+    isDraggingZoom = true;
+    dragStartX = event.clientX - zoomTranslateX;
+    dragStartY = event.clientY - zoomTranslateY;
     zoomedImage.classList.add("is-dragging");
+    zoomedImage.setPointerCapture(event.pointerId);
 });
 
-imageZoomStage.addEventListener("pointermove", function(event) {
-    if (!dragStart) return;
-    imageOffsetX = event.clientX - dragStart.x;
-    imageOffsetY = event.clientY - dragStart.y;
-    updateZoomedImage();
+zoomedImage.addEventListener("pointermove", (event) => {
+    if (!isDraggingZoom) return;
+    zoomTranslateX = event.clientX - dragStartX;
+    zoomTranslateY = event.clientY - dragStartY;
+    applyZoomTransform();
 });
 
-function stopImageDrag() {
-    dragStart = null;
+function stopDraggingZoom() {
+    isDraggingZoom = false;
     zoomedImage.classList.remove("is-dragging");
 }
 
-imageZoomStage.addEventListener("pointerup", stopImageDrag);
-imageZoomStage.addEventListener("pointercancel", stopImageDrag);
+zoomedImage.addEventListener("pointerup", stopDraggingZoom);
+zoomedImage.addEventListener("pointercancel", stopDraggingZoom);
 
+/* INITIAL LOAD */
 
-/* INITIALIZE */
-
-displayCodes();
+loadModels();
 
 </script>
 
 </body>
+
 </html>
