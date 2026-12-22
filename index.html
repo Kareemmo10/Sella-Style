@@ -455,6 +455,268 @@ button, input, textarea, select {
     color: white;
 }
 
+.run-btn {
+    border: 1px solid #16856b;
+    background: #16856b;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.run-btn:hover {
+    background: #106b56;
+}
+
+.run-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.run-history {
+    margin-top: 30px;
+}
+
+.run-history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.run-history-head h2 {
+    font-size: 18px;
+}
+
+.run-list {
+    display: grid;
+    gap: 12px;
+}
+
+.run-card {
+    background: white;
+    border: 1px solid #eceef1;
+    border-radius: 9px;
+    padding: 16px;
+}
+
+.run-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.run-card-title {
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.run-card-date,
+.run-card-quantity {
+    color: #9299a5;
+    font-size: 11px;
+}
+
+.run-card-total {
+    color: #16856b;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.run-stage-list {
+    display: grid;
+    gap: 7px;
+}
+
+.run-stage-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #f6f7f9;
+    font-size: 12px;
+}
+
+.run-stage-row strong {
+    direction: ltr;
+}
+
+.run-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.run-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.run-table th,
+.run-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #eceef1;
+    font-size: 12px;
+}
+
+.run-table th {
+    color: #9299a5;
+    font-weight: 700;
+    background: #f6f7f9;
+}
+
+.run-table td:last-child,
+.run-table th:last-child {
+    text-align: left;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.run-empty {
+    padding: 25px;
+    border: 1px dashed #dfe3e8;
+    border-radius: 9px;
+    text-align: center;
+    color: #9299a5;
+    background: white;
+}
+
+.run-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 28, 40, .55);
+}
+
+.run-modal.is-open {
+    display: flex;
+}
+
+.run-modal-card {
+    width: min(720px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .22);
+}
+
+.run-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #eceef1;
+}
+
+.run-modal-head h3 {
+    font-size: 17px;
+}
+
+.run-modal-close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f3f5;
+    color: #555;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.run-modal-body {
+    padding: 20px;
+}
+
+.run-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.run-stage-editor {
+    margin-top: 18px;
+}
+
+.run-stage-editor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.run-stage-editor-head h4 {
+    font-size: 13px;
+}
+
+.add-stage-btn {
+    border: 1px solid #202b3c;
+    background: white;
+    color: #202b3c;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.run-stage-fields {
+    display: grid;
+    gap: 8px;
+}
+
+.run-stage-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px 38px;
+    gap: 8px;
+}
+
+.run-stage-field input {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    padding: 11px;
+    font-size: 12px;
+    outline: none;
+}
+
+.remove-stage-btn {
+    border: 1px solid #e3b6b6;
+    background: white;
+    color: #b42318;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.run-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #eef7f4;
+    color: #16856b;
+    font-weight: 800;
+}
+
+.run-total strong {
+    direction: ltr;
+    font-size: 18px;
+}
+
 .details-heading {
     margin-bottom: 30px;
 }
@@ -739,7 +1001,10 @@ body.dark-mode .auth-btn,
 body.dark-mode .theme-toggle,
 body.dark-mode .model-image,
 body.dark-mode .auth-card,
-body.dark-mode .info-box {
+body.dark-mode .info-box,
+body.dark-mode .run-modal-card,
+body.dark-mode .run-card,
+body.dark-mode .run-empty {
     background: #1f2937;
     border-color: #374151;
     color: #e5e7eb;
@@ -755,7 +1020,10 @@ body.dark-mode .info-row span,
 body.dark-mode th,
 body.dark-mode .stock-matrix-empty,
 body.dark-mode .auth-card p,
-body.dark-mode .auth-close {
+body.dark-mode .auth-close,
+body.dark-mode .run-card-date,
+body.dark-mode .run-card-quantity,
+body.dark-mode .run-empty {
     color: #a3adbb;
 }
 
@@ -869,6 +1137,40 @@ body.dark-mode .weight-summary-value {
     color: #93c5fd;
 }
 
+body.dark-mode .run-modal-head {
+    border-bottom-color: #374151;
+}
+
+body.dark-mode .run-modal-close,
+body.dark-mode .remove-stage-btn,
+body.dark-mode .add-stage-btn {
+    background: #273449;
+    color: #e5e7eb;
+}
+
+body.dark-mode .run-stage-field input,
+body.dark-mode .run-modal-card input,
+body.dark-mode .run-modal-card textarea {
+    background: #273449;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+body.dark-mode .run-stage-row,
+body.dark-mode .run-total {
+    background: #273449;
+}
+
+body.dark-mode .run-table th {
+    background: #273449;
+    color: #a3adbb;
+}
+
+body.dark-mode .run-table th,
+body.dark-mode .run-table td {
+    border-bottom-color: #374151;
+}
+
 body.dark-mode .info-row,
 body.dark-mode th,
 body.dark-mode td {
@@ -892,6 +1194,14 @@ body.dark-mode .toast {
 }
 
 @media(max-width: 700px) {
+
+    .run-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .run-stage-field {
+        grid-template-columns: minmax(0, 1fr) 120px 38px;
+    }
 
     .codes-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1030,6 +1340,7 @@ body.dark-mode .toast {
     }
 
     .details-actions .back-btn,
+    .details-actions .run-btn,
     .details-actions .edit-btn,
     .details-actions .delete-btn {
         min-height: 44px;
@@ -1090,6 +1401,19 @@ body.dark-mode .toast {
     .container {
         padding-right: 12px;
         padding-left: 12px;
+    }
+
+    .run-stage-field {
+        grid-template-columns: 1fr 38px;
+    }
+
+    .run-stage-field .run-stage-cost {
+        grid-column: 1;
+    }
+
+    .run-stage-field .remove-stage-btn {
+        grid-column: 2;
+        grid-row: 1 / 3;
     }
 
     .logo h2 {
@@ -1360,6 +1684,22 @@ body.dark-mode .toast {
                     </div>
                 </div>
 
+                <div class="form-group full">
+                    <label>مراحل التشغيل وتكلفتها</label>
+                    <span class="form-hint">أدخل اسم وتكلفة كل مرحلة. الإجمالي يتحسب تلقائيًا.</span>
+                    <div class="run-stage-editor">
+                        <div class="run-stage-editor-head">
+                            <h4>مراحل التشغيل</h4>
+                            <button class="add-stage-btn" type="button" onclick="addModelStage()">+ إضافة مرحلة</button>
+                        </div>
+                        <div class="run-stage-fields" id="modelStageFields"></div>
+                    </div>
+                    <div class="run-total" aria-live="polite">
+                        <span>إجمالي تكلفة التشغيل</span>
+                        <strong id="modelRunTotal">0 ج.م</strong>
+                    </div>
+                </div>
+
             </div>
 
             <div class="form-actions">
@@ -1574,6 +1914,8 @@ async function loadModels() {
         image: row.image_url || "",
         fabric: row.fabric || "",
         weight: row.weight || "",
+        stages: Array.isArray(row.running_stages) ? row.running_stages : [],
+        runTotal: Number(row.run_total_cost || 0),
         colors: Array.isArray(row.colors) ? row.colors : [],
         quantities: row.quantities && typeof row.quantities === "object" ? row.quantities : {},
         quantitiesByColor: row.quantities_by_color && typeof row.quantities_by_color === "object"
@@ -1786,6 +2128,48 @@ document.getElementById("stockMatrixWrap").addEventListener("input", updateStock
 
 /* FORM RESET & NAVIGATION */
 
+function escapeHtml(value) {
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+}
+
+function formatCurrency(value) {
+    return `${new Intl.NumberFormat("ar-EG", {
+        maximumFractionDigits: 2,
+        minimumFractionDigits: 2
+    }).format(Number(value || 0))} ج.م`;
+}
+
+function addModelStage(name = "", cost = "") {
+    const container = document.getElementById("modelStageFields");
+    const row = document.createElement("div");
+    row.className = "run-stage-field";
+    row.innerHTML = `
+        <input type="text" class="run-stage-name" placeholder="اسم المرحلة، مثال: قص" value="${escapeHtml(name)}">
+        <input type="number" class="run-stage-cost" min="0" step="0.01" inputmode="decimal" placeholder="التكلفة بالجنيه" value="${escapeHtml(cost)}">
+        <button type="button" class="remove-stage-btn" aria-label="حذف المرحلة" onclick="this.parentElement.remove(); updateModelRunTotal();">&times;</button>
+    `;
+    container.appendChild(row);
+    row.querySelectorAll("input").forEach(input => input.addEventListener("input", updateModelRunTotal));
+    updateModelRunTotal();
+}
+
+function getModelStages() {
+    return [...document.querySelectorAll("#modelStageFields .run-stage-field")].map(row => ({
+        name: row.querySelector(".run-stage-name").value.trim(),
+        cost: Number(row.querySelector(".run-stage-cost").value) || 0
+    })).filter(stage => stage.name);
+}
+
+function updateModelRunTotal() {
+    const total = [...document.querySelectorAll("#modelStageFields .run-stage-cost")]
+        .reduce((sum, input) => sum + (Number(input.value) || 0), 0);
+    document.getElementById("modelRunTotal").textContent = formatCurrency(total);
+}
+
 function resetModelFormState() {
     document.getElementById("modelForm").reset();
     editingModelId = null;
@@ -1799,6 +2183,8 @@ function resetModelFormState() {
     document.getElementById("formPageSubtitle").textContent = "أدخل بيانات الموديل لحفظه في الكتالوج";
     document.getElementById("saveModelBtn").textContent = "حفظ الموديل";
     renderStockMatrix();
+    document.getElementById("modelStageFields").innerHTML = "";
+    addModelStage("", "");
 }
 
 function showAddForm() {
@@ -1849,6 +2235,14 @@ function startEditCurrentModel() {
     document.getElementById("modelFabric").value = model.fabric || "";
     const weightPerPiece = parseWeightInGrams(model.weight);
     document.getElementById("modelWeight").value = weightPerPiece === null ? "" : String(weightPerPiece);
+
+    document.getElementById("modelStageFields").innerHTML = "";
+    const stages = Array.isArray(model.stages) ? model.stages : [];
+    if (stages.length) {
+        stages.forEach(stage => addModelStage(stage.name || "", stage.cost || ""));
+    } else {
+        addModelStage("", "");
+    }
 
     const colors = Array.isArray(model.colors) ? model.colors : [];
     const quantitiesByColor = model.quantitiesByColor || {};
@@ -2051,6 +2445,9 @@ document.getElementById("modelForm")
         }
     }
 
+    const runningStages = getModelStages();
+    const runTotalCost = runningStages.reduce((sum, stage) => sum + stage.cost, 0);
+
     saveBtn.disabled = true;
     saveBtn.textContent = "جاري الحفظ...";
 
@@ -2067,6 +2464,8 @@ document.getElementById("modelForm")
             image_url: imageUrl,
             fabric,
             weight,
+            running_stages: runningStages,
+            run_total_cost: runTotalCost,
             colors,
             quantities,
             quantities_by_color: quantitiesByColor
@@ -2126,6 +2525,7 @@ function showDetails(id) {
     const sizes = Object.keys(quantities);
     const quantitiesByColor = model.quantitiesByColor;
     const hasColorStock = quantitiesByColor && Object.keys(quantitiesByColor).length;
+    const stages = Array.isArray(model.stages) ? model.stages : [];
 
     const stockTable = hasColorStock
         ? `
@@ -2194,6 +2594,36 @@ function showDetails(id) {
                     <div class="info-row">
                         <span>إجمالي وزن الموديل</span>
                         <strong>${totalModelWeight === null ? "-" : formatWeightInGrams(totalModelWeight, true)}</strong>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>مراحل التشغيل وتكلفتها</h3>
+                    <div class="run-table-wrap">
+                        <table class="run-table">
+                            <thead>
+                                <tr>
+                                    <th>المرحلة</th>
+                                    <th>التكلفة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${stages.map(stage => `
+                                    <tr>
+                                        <td>${escapeHtml(stage.name || "مرحلة")}</td>
+                                        <td>${formatCurrency(Number(stage.cost || 0))}</td>
+                                    </tr>
+                                `).join("") || `
+                                    <tr>
+                                        <td colspan="2">لا توجد مراحل مسجلة</td>
+                                    </tr>
+                                `}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="total">
+                        <span>إجمالي تكلفة التشغيل</span>
+                        <strong>${formatCurrency(model.runTotal)}</strong>
                     </div>
                 </div>
 
