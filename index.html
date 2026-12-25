@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>كتالوج موديلات المصنع</title>
-
+<title>مصنع سيلا ستايل </title>
+<link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-12-20 at 9.45.44 PM.jpeg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -66,6 +66,246 @@ button, input, textarea, select {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.entry-page {
+    max-width: 1120px;
+    min-height: calc(100vh - 90px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 48px;
+    padding-bottom: 60px;
+}
+
+.entry-hero {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+    padding: 48px 52px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #17263d 0%, #243a5a 65%, #315274 100%);
+    color: white;
+}
+
+.entry-hero::after {
+    position: absolute;
+    top: -110px;
+    left: -45px;
+    width: 340px;
+    height: 340px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(255, 255, 255, .035), 0 0 0 75px rgba(255, 255, 255, .025);
+    content: "";
+}
+
+.entry-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.entry-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    color: #dce8f6;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.entry-eyebrow::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #75d6b0;
+    content: "";
+}
+
+.entry-hero h1 {
+    font-size: clamp(29px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.entry-hero h1 span {
+    color: #a9c5e5;
+}
+
+.entry-hero p {
+    max-width: 520px;
+    margin-top: 10px;
+    color: #d0d9e6;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.entry-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 225px;
+    padding: 24px 26px;
+    border: 1px solid #e4e9f0;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fff 20%, var(--entry-card-tint, #f7f9fc) 100%);
+    color: #202b3c;
+    cursor: pointer;
+    text-align: right;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.entry-card::before {
+    position: absolute;
+    left: -52px;
+    bottom: -96px;
+    width: 220px;
+    height: 220px;
+    border: 1px solid #e1e8f0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(49, 91, 133, .035);
+    content: "";
+    pointer-events: none;
+}
+
+.entry-card-models {
+    --entry-card-accent: #315b85;
+    --entry-card-tint: #f0f5fb;
+}
+
+.entry-card-production {
+    --entry-card-accent: #16856b;
+    --entry-card-tint: #eff8f5;
+}
+
+.entry-card-production::before {
+    border-color: #d7eee6;
+    box-shadow: 0 0 0 28px rgba(22, 133, 107, .035);
+}
+
+.entry-card:hover {
+    border-color: var(--entry-card-accent);
+    box-shadow: 0 15px 34px rgba(32, 43, 60, .11);
+    transform: translateY(-4px);
+}
+
+.entry-card:focus-visible {
+    outline: 3px solid #77a6d8;
+    outline-offset: 3px;
+}
+
+.entry-card-top,
+.entry-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.entry-card-top {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+}
+
+.entry-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    border-radius: 16px;
+    background: #eaf1f8;
+    color: var(--entry-card-accent);
+    font-size: 27px;
+}
+
+.entry-card-production .entry-icon {
+    background: #e3f4ed;
+}
+
+.entry-number {
+    padding: 5px 9px;
+    border: 1px solid #d5e0eb;
+    border-radius: 999px;
+    background: #edf3fa;
+    color: var(--entry-card-accent);
+    direction: ltr;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.entry-card-production .entry-number {
+    border-color: #d0e9df;
+    background: #e8f5ef;
+}
+
+.entry-card h2 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 6px;
+    font-size: 21px;
+}
+
+.entry-card p {
+    position: relative;
+    z-index: 1;
+    min-height: 42px;
+    color: #7d8795;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.entry-card-bottom {
+    position: relative;
+    z-index: 1;
+    justify-content: flex-start;
+    gap: 9px;
+    margin-top: 16px;
+    color: var(--entry-card-accent);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.entry-card-bottom span:last-child {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: #eaf1f8;
+    font-size: 16px;
+    transition: transform .2s, background .2s;
+}
+
+.entry-card-production .entry-card-bottom span:last-child {
+    background: #e3f4ed;
+}
+
+.entry-card:hover .entry-card-bottom span:last-child {
+    transform: translateX(-4px);
+}
+
+.heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-top-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
 }
 
 .header-label {
@@ -282,7 +522,8 @@ button, input, textarea, select {
 }
 
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
     width: 100%;
     border: 1px solid #e5e7eb;
     border-radius: 7px;
@@ -300,6 +541,10 @@ button, input, textarea, select {
 .form-group textarea {
     resize: vertical;
     min-height: 100px;
+}
+
+.form-group select {
+    min-height: 44px;
 }
 
 .form-hint {
@@ -373,6 +618,250 @@ button, input, textarea, select {
     display: flex;
     gap: 10px;
     margin-top: 25px;
+}
+
+.production-layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.employee-form {
+    display: grid;
+    gap: 12px;
+}
+
+.employee-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.view-all-employees-btn {
+    border: 0;
+    padding: 8px 0 0;
+    background: transparent;
+    color: #202b3c;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    text-decoration: underline;
+}
+
+.employee-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #eceef1;
+    border-radius: 7px;
+}
+
+.employee-row strong {
+    font-size: 12px;
+}
+
+.employee-name-trigger {
+    display: block;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #202b3c;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    text-align: right;
+}
+
+.employee-name-trigger:hover {
+    text-decoration: underline;
+}
+
+.employee-row span {
+    display: block;
+    color: #9299a5;
+    direction: ltr;
+    font-size: 10px;
+}
+
+.production-delete-btn,
+.employee-delete-btn {
+    border: 1px solid #e3b6b6;
+    background: white;
+    color: #b42318;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.production-delete-btn:hover,
+.employee-delete-btn:hover {
+    background: #b42318;
+    color: white;
+}
+
+.employee-details-summary {
+    margin: 18px 0;
+}
+
+.employee-details-empty {
+    padding: 24px;
+    color: #9299a5;
+    text-align: center;
+}
+
+.employee-directory-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    color: #9299a5;
+    font-size: 12px;
+}
+
+.employee-directory-toolbar input {
+    width: min(360px, 100%);
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: #202b3c;
+    font: inherit;
+}
+
+.employee-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px;
+}
+
+.employee-directory-card {
+    min-height: 120px;
+    padding: 18px;
+    border: 1px solid #e7eaf0;
+    border-radius: 11px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(32, 43, 60, .04);
+    transition: .2s;
+}
+
+.employee-directory-card:hover {
+    border-color: #b7c5d8;
+    box-shadow: 0 8px 22px rgba(32, 43, 60, .09);
+    transform: translateY(-2px);
+}
+
+.employee-directory-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.employee-avatar {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 50%;
+    background: #eaf0f7;
+    color: #202b3c;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.employee-directory-identity {
+    min-width: 0;
+}
+
+.employee-directory-identity .employee-name-trigger {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.employee-directory-identity > span {
+    margin-top: 4px;
+}
+
+.employee-directory-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.employee-details-btn {
+    flex: 1;
+    border: 1px solid #d5dbe3;
+    border-radius: 6px;
+    padding: 7px 10px;
+    background: #f7f8fa;
+    color: #202b3c;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.production-reports {
+    margin-top: 20px;
+}
+
+.production-report-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.report-filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.report-filters .form-group {
+    min-width: 150px;
+}
+
+.production-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.summary-card {
+    padding: 14px;
+    border-radius: 8px;
+    background: #f1f4f8;
+}
+
+.summary-card span {
+    display: block;
+    color: #9299a5;
+    font-size: 11px;
+}
+
+.summary-card strong {
+    display: block;
+    margin-top: 5px;
+    color: #202b3c;
+    font-size: 18px;
 }
 
 /* IMAGE PREVIEW */
@@ -989,11 +1478,13 @@ body.dark-mode {
 }
 
 body.dark-mode .header,
+body.dark-mode .entry-card,
 body.dark-mode .form-card,
 body.dark-mode .code-card,
 body.dark-mode .search-box input,
 body.dark-mode .form-group input,
 body.dark-mode .form-group textarea,
+body.dark-mode .form-group select,
 body.dark-mode .back-btn,
 body.dark-mode .edit-btn,
 body.dark-mode .delete-btn,
@@ -1008,6 +1499,65 @@ body.dark-mode .run-empty {
     background: #1f2937;
     border-color: #374151;
     color: #e5e7eb;
+}
+
+body.dark-mode .entry-card:hover {
+    border-color: #93c5fd;
+}
+
+body.dark-mode .entry-card-models {
+    background: linear-gradient(145deg, #1f2937 20%, #1b2b3f 100%);
+}
+
+body.dark-mode .entry-card-production {
+    background: linear-gradient(145deg, #1f2937 20%, #1a332f 100%);
+}
+
+body.dark-mode .entry-card::before {
+    border-color: #3a4b60;
+}
+
+body.dark-mode .entry-card-production::before {
+    border-color: #315a4f;
+}
+
+body.dark-mode .entry-card p {
+    color: #a3adbb;
+}
+
+body.dark-mode .entry-card-bottom {
+    border-top-color: #374151;
+    color: #c4d5e8;
+}
+
+body.dark-mode .entry-number {
+    color: #8794a5;
+}
+
+body.dark-mode .entry-icon {
+    background: #273449;
+    color: #dce8f6;
+}
+
+body.dark-mode .entry-card-production .entry-icon,
+body.dark-mode .entry-card-production .entry-number,
+body.dark-mode .entry-card-production .entry-card-bottom span:last-child {
+    background: #23483e;
+    color: #8ad3b7;
+}
+
+body.dark-mode .entry-card-models .entry-number,
+body.dark-mode .entry-card-models .entry-card-bottom span:last-child {
+    background: #2b3b50;
+    color: #b6d0ed;
+}
+
+body.dark-mode .entry-card-models .entry-card-bottom {
+    color: #b6d0ed;
+}
+
+body.dark-mode .entry-card-production .entry-card-bottom {
+    color: #8ad3b7;
 }
 
 body.dark-mode .logo p,
@@ -1086,19 +1636,22 @@ body.dark-mode .delete-btn {
 
 body.dark-mode .search-box input,
 body.dark-mode .form-group input,
-body.dark-mode .form-group textarea {
+body.dark-mode .form-group textarea,
+body.dark-mode .form-group select {
     border-color: #374151;
 }
 
 body.dark-mode .search-box input:focus,
 body.dark-mode .form-group input:focus,
-body.dark-mode .form-group textarea:focus {
+body.dark-mode .form-group textarea:focus,
+body.dark-mode .form-group select:focus {
     border-color: #93c5fd;
 }
 
 body.dark-mode .search-box input::placeholder,
 body.dark-mode .form-group input::placeholder,
-body.dark-mode .form-group textarea::placeholder {
+body.dark-mode .form-group textarea::placeholder,
+body.dark-mode .form-group select:invalid {
     color: #8b95a5;
 }
 
@@ -1135,6 +1688,50 @@ body.dark-mode .weight-summary-hint {
 
 body.dark-mode .weight-summary-value {
     color: #93c5fd;
+}
+
+body.dark-mode .summary-card,
+body.dark-mode .employee-row,
+body.dark-mode .employee-directory-card {
+    background: #273449;
+    border-color: #374151;
+}
+
+body.dark-mode .production-delete-btn,
+body.dark-mode .employee-delete-btn {
+    background: #1f2937;
+    border-color: #7f3b3b;
+    color: #f87171;
+}
+
+body.dark-mode .production-delete-btn:hover,
+body.dark-mode .employee-delete-btn:hover {
+    background: #b42318;
+    color: white;
+}
+
+body.dark-mode .summary-card strong {
+    color: #e5e7eb;
+}
+
+body.dark-mode .employee-name-trigger {
+    color: #e5e7eb;
+}
+
+body.dark-mode .view-all-employees-btn {
+    color: #93c5fd;
+}
+
+body.dark-mode .employee-avatar {
+    background: #374151;
+    color: #e5e7eb;
+}
+
+body.dark-mode .employee-details-btn,
+body.dark-mode .employee-directory-toolbar input {
+    background: #1f2937;
+    border-color: #374151;
+    color: #e5e7eb;
 }
 
 body.dark-mode .run-modal-head {
@@ -1191,9 +1788,63 @@ body.dark-mode .toast {
     .codes-grid {
         grid-template-columns: repeat(4, 1fr);
     }
+    .production-layout {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media(max-width: 700px) {
+
+    .entry-page {
+        min-height: calc(100vh - 80px);
+        padding: 32px 16px 40px;
+    }
+
+    .entry-hero {
+        padding: 30px 24px;
+        border-radius: 15px;
+    }
+
+    .entry-hero::after {
+        left: -190px;
+    }
+
+    .entry-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .entry-card {
+        min-height: 205px;
+        padding: 20px;
+    }
+
+    .heading-actions {
+        width: 100%;
+    }
+
+    .heading-actions > button {
+        flex: 1;
+    }
+
+    .production-report-head,
+    .report-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .employee-directory-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .employee-directory-toolbar input {
+        width: 100%;
+    }
+
+    .production-summary {
+        grid-template-columns: 1fr;
+    }
 
     .run-form-grid {
         grid-template-columns: 1fr;
@@ -1470,15 +2121,13 @@ body.dark-mode .toast {
 
         <div>
             <h2>Sella Style Factoury</h2>
-            <p>إدارة وأرشفة الموديلات</p>
+            <p>مصنع للملابس الحريمي  </p>
         </div>
 
     </div>
 
     <div class="header-actions">
-        <div class="header-label">
-            نظام إدارة موديلات المصنع
-        </div>
+        
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false">
             <span class="theme-icon" aria-hidden="true">☾</span>
             <span class="theme-toggle-label">الوضع الداكن</span>
@@ -1491,9 +2140,61 @@ body.dark-mode .toast {
 </header>
 
 
+<!-- START PAGE -->
+
+<main class="container entry-page" id="entryPage">
+    <section class="entry-hero">
+        <div class="entry-hero-content">
+            <span class="entry-eyebrow">نظام إدارة المصنع</span>
+            <h1>مصنع سيلا ستايل<br><span>كل شغلك في مكان واحد</span></h1>
+            <p>إدارة الموديلات ومتابعة إنتاج الموظفين من واجهة واحدة بسيطة ومنظمة. اختار القسم للبدء.</p>
+        </div>
+    </section>
+    <div class="entry-grid">
+        <button class="entry-card entry-card-models" type="button" onclick="showHome()">
+            <div class="entry-card-top">
+                <span class="entry-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="6" height="6" rx="1"></rect>
+                        <rect x="14" y="4" width="6" height="6" rx="1"></rect>
+                        <rect x="4" y="14" width="6" height="6" rx="1"></rect>
+                        <rect x="14" y="14" width="6" height="6" rx="1"></rect>
+                    </svg>
+                </span>
+                <span class="entry-number">01</span>
+            </div>
+            <h2>أكواد الموديلات</h2>
+            <p>تصفح الموديلات المسجلة، المقاسات، الألوان، وتفاصيل التشغيل.</p>
+            <div class="entry-card-bottom"><span>دخول إلى الموديلات</span><span aria-hidden="true">←</span></div>
+        </button>
+        <button class="entry-card entry-card-production" type="button" onclick="showProductionPage()">
+            <div class="entry-card-top">
+                <span class="entry-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="4" width="14" height="17" rx="2"></rect>
+                        <path d="M9 4.5h6"></path>
+                        <path d="M8.5 11h7"></path>
+                        <path d="M8.5 15h7"></path>
+                        <path d="M8.5 18h4"></path>
+                    </svg>
+                </span>
+                <span class="entry-number">02</span>
+            </div>
+            <h2>الإنتاج</h2>
+            <p>سجل إنتاج الموظفين وتابع التقارير اليومية والشهرية.</p>
+            <div class="entry-card-bottom"><span>دخول إلى الإنتاج</span><span aria-hidden="true">←</span></div>
+        </button>
+    </div>
+</main>
+
+
 <!-- HOME PAGE -->
 
-<main class="container" id="homePage">
+<main class="container" id="homePage" style="display: none;">
+
+    <div class="section-top-actions">
+        <button class="secondary-btn" type="button" onclick="showLandingPage()"> → الرجوع للصفحة الرئيسية  </button>
+    </div>
 
     <div class="page-heading">
 
@@ -1502,9 +2203,11 @@ body.dark-mode .toast {
             <p id="modelsCount">جاري تحميل الموديلات...</p>
         </div>
 
-        <button class="primary-btn" id="addModelBtn" style="display: none;" onclick="showAddForm()">
-            + إضافة موديل جديد
-        </button>
+        <div class="heading-actions">
+            <button class="primary-btn" id="addModelBtn" style="display: none;" onclick="showAddForm()">
+                + إضافة موديل جديد
+            </button>
+        </div>
 
     </div>
 
@@ -1520,6 +2223,175 @@ body.dark-mode .toast {
 
     <div class="codes-grid" id="codesGrid"></div>
 
+</main>
+
+
+<!-- PRODUCTION PAGE -->
+
+<main class="container form-page" id="productionPage">
+    <div class="section-top-actions">
+        <button class="secondary-btn" type="button" onclick="showLandingPage()"> → الرجوع للصفحة الرئيسية </button>
+    </div>
+    <div class="page-heading">
+        <div>
+            <h1>إنتاج المصنع</h1>
+            <p>تسجيل إنتاج الموظفين ومتابعة اليوم والشهر</p>
+        </div>
+    </div>
+
+    <div class="production-layout">
+        <div class="form-card">
+            <h2>الموظفون</h2>
+            <form id="employeeForm" class="employee-form">
+                <div class="form-group">
+                    <label for="employeeName">اسم الموظف *</label>
+                    <input type="text" id="employeeName" required placeholder="مثال: أحمد محمد">
+                </div>
+                <div class="form-group">
+                    <label for="employeeCode">كود الموظف</label>
+                    <input type="text" id="employeeCode" placeholder="مثال: EMP-001">
+                </div>
+                <button type="submit" class="primary-btn" id="saveEmployeeBtn">إضافة موظف</button>
+            </form>
+            <div class="employee-list" id="employeeList"></div>
+        </div>
+
+        <div class="form-card">
+            <h2>تسجيل الإنتاج اليومي</h2>
+            <form id="productionForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="productionEmployee">الموظف *</label>
+                        <select id="productionEmployee" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productionDate">التاريخ *</label>
+                        <input type="date" id="productionDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productionModel">الموديل *</label>
+                        <select id="productionModel" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productionSize">المقاس *</label>
+                        <select id="productionSize" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productionStage">المرحلة *</label>
+                        <input
+                            type="text"
+                            id="productionStage"
+                            required
+                            placeholder="مثال: قص، خياطة، كبس"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="productionQuantity">الكمية المنتجة *</label>
+                        <input type="text" id="productionQuantity" required placeholder="مثال: 25 أو دفعة كاملة">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="saveProductionBtn">حفظ الإنتاج</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="form-card production-reports">
+        <div class="production-report-head">
+            <h2>تقارير الإنتاج</h2>
+            <div class="report-filters">
+                <div class="form-group">
+                    <label for="reportEmployee">الموظف</label>
+                    <select id="reportEmployee"></select>
+                </div>
+                <div class="form-group">
+                    <label for="reportPeriod">نوع التقرير</label>
+                    <select id="reportPeriod">
+                        <option value="month">شهري</option>
+                        <option value="day">يومي</option>
+                    </select>
+                </div>
+                <div class="form-group" id="reportMonthGroup">
+                    <label for="reportMonth">الشهر</label>
+                    <input type="month" id="reportMonth">
+                </div>
+                <div class="form-group" id="reportDateGroup" style="display: none;">
+                    <label for="reportDate">اليوم</label>
+                    <input type="date" id="reportDate">
+                </div>
+                <button type="button" class="secondary-btn" onclick="loadProductionReport()">عرض التقرير</button>
+            </div>
+        </div>
+        <div class="production-summary" id="productionSummary"></div>
+        <div class="stock-matrix-wrap">
+            <table class="stock-matrix" id="productionTable">
+                <thead>
+                    <tr>
+                        <th>التاريخ</th>
+                        <th>الموظف</th>
+                        <th>الموديل</th>
+                        <th>المقاس</th>
+                        <th>المرحلة</th>
+                        <th>الكمية</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+                <tbody id="productionTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="form-card production-reports">
+        <h2>البحث عن الموظف حسب مرحلة الإنتاج</h2>
+        <p class="form-hint" style="margin: -14px 0 18px;">اختار الموديل والمقاس واكتب اسم المرحلة لمعرفة الموظفين الذين سجّلوا هذا العمل.</p>
+        <form id="productionSearchForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="productionSearchModel">الموديل *</label>
+                    <select id="productionSearchModel" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="productionSearchSize">المقاس</label>
+                    <select id="productionSearchSize"></select>
+                </div>
+                <div class="form-group">
+                    <label for="productionSearchStage">اسم المرحلة *</label>
+                    <input type="text" id="productionSearchStage" required placeholder="مثال: خياطة">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="primary-btn" id="productionSearchBtn">ابحث عن الموظفين</button>
+            </div>
+        </form>
+        <div id="productionSearchResults" aria-live="polite"></div>
+    </div>
+</main>
+
+<main class="container form-page" id="employeeDirectoryPage">
+    <button class="back-btn" type="button" onclick="showProductionPage()">→ الرجوع للإنتاج</button>
+    <div class="page-heading">
+        <div>
+            <h1>جميع الموظفين</h1>
+            <p id="allEmployeesCount"></p>
+        </div>
+    </div>
+    <div class="employee-directory-toolbar">
+        <span>اضغط على اسم الموظف لعرض سجل إنتاجه.</span>
+        <input type="search" id="employeeDirectorySearch" placeholder="ابحث باسم الموظف أو كوده">
+    </div>
+    <div class="employee-directory-grid" id="allEmployeeList"></div>
+</main>
+
+<main class="container form-page" id="employeeDetailsPage">
+    <button class="back-btn" type="button" onclick="showProductionPage()">→ الرجوع للإنتاج</button>
+    <div class="page-heading">
+        <div>
+            <h1 id="employeeDetailsTitle">تفاصيل الموظف</h1>
+            <p>بيانات الموظف وسجل إنتاجه بالكامل</p>
+        </div>
+    </div>
+    <div id="employeeDetailsContent"></div>
 </main>
 
 
@@ -1798,6 +2670,8 @@ let selectedModelId = null;
 let editingModelId = null;
 let currentExistingImageUrl = "";
 let isAdmin = false;
+let employees = [];
+let productionRecords = [];
 
 /* ADMIN AUTH */
 
@@ -2686,9 +3560,19 @@ async function deleteCurrentModel() {
 /* PAGE NAVIGATION */
 
 function hideAllPages() {
+    document.getElementById("entryPage").style.display = "none";
     document.getElementById("homePage").style.display = "none";
     document.getElementById("addPage").style.display = "none";
     document.getElementById("detailsPage").style.display = "none";
+    document.getElementById("productionPage").style.display = "none";
+    document.getElementById("employeeDirectoryPage").style.display = "none";
+    document.getElementById("employeeDetailsPage").style.display = "none";
+}
+
+function showLandingPage() {
+    hideAllPages();
+    document.getElementById("entryPage").style.display = "block";
+    window.scrollTo(0, 0);
 }
 
 function showHome() {
@@ -2700,6 +3584,505 @@ function showHome() {
     window.scrollTo(0, 0);
 }
 
+async function showProductionPage() {
+    hideAllPages();
+    document.getElementById("productionPage").style.display = "block";
+    document.getElementById("productionDate").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("reportMonth").value = new Date().toISOString().slice(0, 7);
+    document.getElementById("reportDate").value = new Date().toISOString().slice(0, 10);
+    await loadEmployees();
+    populateProductionOptions();
+    await loadProductionReport();
+    window.scrollTo(0, 0);
+}
+
+function showEmployeesPage() {
+    hideAllPages();
+    document.getElementById("employeeDirectoryPage").style.display = "block";
+    document.getElementById("employeeDirectorySearch").value = "";
+    renderEmployeeDirectory();
+    window.scrollTo(0, 0);
+}
+
+function renderEmployeeRows(employeeRows) {
+    return employeeRows.map(employee => `
+        <div class="employee-row">
+            <div>
+                <button type="button" class="employee-name-trigger" onclick="showEmployeeDetails(${Number(employee.id)})">
+                    ${escapeHtml(employee.name)}
+                </button>
+                <span>كود: <bdi dir="ltr">${escapeHtml(employee.code || "-")}</bdi></span>
+            </div>
+            <button type="button" class="employee-delete-btn" onclick="deleteEmployee(${Number(employee.id)})">حذف الموظف</button>
+        </div>
+    `).join("") || '<p class="form-hint">لا يوجد موظفون مسجلون بعد.</p>';
+}
+
+function renderEmployeeDirectory() {
+    const search = document.getElementById("employeeDirectorySearch").value.trim().toLocaleLowerCase();
+    const filteredEmployees = employees.filter(employee =>
+        employee.name.toLocaleLowerCase().includes(search) ||
+        String(employee.code || "").toLocaleLowerCase().includes(search)
+    );
+
+    document.getElementById("allEmployeesCount").textContent =
+        `عرض ${filteredEmployees.length} من إجمالي ${employees.length} موظف`;
+    document.getElementById("allEmployeeList").innerHTML = filteredEmployees.map(employee => `
+        <article class="employee-directory-card">
+            <div class="employee-directory-main">
+                <span class="employee-avatar" aria-hidden="true">${escapeHtml(employee.name.trim().charAt(0) || "?")}</span>
+                <div class="employee-directory-identity">
+                    <button type="button" class="employee-name-trigger" onclick="showEmployeeDetails(${Number(employee.id)})">
+                        ${escapeHtml(employee.name)}
+                    </button>
+                    <span>كود : <bdi dir="ltr">${escapeHtml(employee.code || "-")}</bdi></span>
+                </div>
+            </div>
+            <div class="employee-directory-actions">
+                <button type="button" class="employee-details-btn" onclick="showEmployeeDetails(${Number(employee.id)})">عرض التفاصيل</button>
+                <button type="button" class="employee-delete-btn" onclick="deleteEmployee(${Number(employee.id)})">حذف</button>
+            </div>
+        </article>
+    `).join("") || '<p class="employee-details-empty">لا يوجد موظفون مطابقون للبحث.</p>';
+}
+
+document.getElementById("employeeDirectorySearch").addEventListener("input", renderEmployeeDirectory);
+
+async function loadEmployees() {
+    const { data, error } = await sb
+        .from("employees")
+        .select("*")
+        .order("code", { ascending: true })
+        .order("name", { ascending: true });
+    if (error) {
+        console.error(error);
+        showToast("تعذر تحميل الموظفين");
+        employees = [];
+    } else {
+        employees = data || [];
+    }
+
+    const latestEmployees = [...employees].sort((first, second) => {
+        const firstCreatedAt = Date.parse(first.created_at || "") || 0;
+        const secondCreatedAt = Date.parse(second.created_at || "") || 0;
+        return secondCreatedAt - firstCreatedAt || Number(second.id) - Number(first.id);
+    });
+
+    document.getElementById("employeeList").innerHTML =
+        renderEmployeeRows(latestEmployees.slice(0, 2)) +
+        '<button type="button" class="view-all-employees-btn" onclick="showEmployeesPage()">عرض جميع الموظفين</button>';
+    renderEmployeeDirectory();
+
+    const options = ['<option value="">اختر الموظف</option>', ...employees.map(employee =>
+        `<option value="${employee.id}">${escapeHtml(employee.name)}</option>`
+    )];
+    document.getElementById("productionEmployee").innerHTML = options.join("");
+    document.getElementById("reportEmployee").innerHTML =
+        '<option value="">كل الموظفين</option>' +
+        employees.map(employee => `<option value="${employee.id}">${escapeHtml(employee.name)}</option>`).join("");
+}
+
+async function showEmployeeDetails(employeeId) {
+    const employee = employees.find(item => Number(item.id) === Number(employeeId));
+    if (!employee) return;
+
+    hideAllPages();
+    document.getElementById("employeeDetailsPage").style.display = "block";
+    const content = document.getElementById("employeeDetailsContent");
+    document.getElementById("employeeDetailsTitle").textContent = `تفاصيل ${employee.name}`;
+    content.innerHTML = '<p class="employee-details-empty">جاري تحميل تفاصيل الإنتاج...</p>';
+    window.scrollTo(0, 0);
+
+    const { data, error } = await sb
+        .from("production_records")
+        .select("id, production_date, size, stage, quantity, models(code, name)")
+        .eq("employee_id", employeeId)
+        .order("production_date", { ascending: false })
+        .order("id", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        content.innerHTML = '<p class="employee-details-empty">تعذر تحميل سجل إنتاج الموظف.</p>';
+        return;
+    }
+
+    const records = data || [];
+    const numericTotal = records.reduce((sum, record) => {
+        const quantity = String(record.quantity || "").trim();
+        return /^\d+$/.test(quantity) ? sum + Number(quantity) : sum;
+    }, 0);
+    const modelCount = new Set(records.map(record => record.models?.code).filter(Boolean)).size;
+    const createdDate = employee.created_at
+        ? new Date(employee.created_at).toLocaleDateString("ar-EG")
+        : "-";
+
+    content.innerHTML = `
+        <div class="info-box">
+            <div class="info-row"><span>اسم الموظف</span><strong>${escapeHtml(employee.name)}</strong></div>
+            <div class="info-row"><span>كود الموظف</span><strong>${escapeHtml(employee.code || "-")}</strong></div>
+            <div class="info-row"><span>تاريخ الإضافة</span><strong>${escapeHtml(createdDate)}</strong></div>
+        </div>
+        <div class="production-summary employee-details-summary">
+            <div class="summary-card"><span>عدد سجلات الإنتاج</span><strong>${records.length}</strong></div>
+            <div class="summary-card"><span>إجمالي الوحدات المسجلة كأرقام</span><strong>${numericTotal}</strong></div>
+            <div class="summary-card"><span>عدد الموديلات</span><strong>${modelCount}</strong></div>
+        </div>
+        <div class="stock-matrix-wrap">
+            <table class="stock-matrix">
+                <thead>
+                    <tr>
+                        <th>التاريخ</th>
+                        <th>الموديل</th>
+                        <th>المقاس</th>
+                        <th>المرحلة</th>
+                        <th>الكمية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${records.map(record => `
+                        <tr>
+                            <td>${escapeHtml(record.production_date || "-")}</td>
+                            <td>${escapeHtml(record.models?.code || "-")} ${escapeHtml(record.models?.name || "")}</td>
+                            <td>${escapeHtml(record.size || "-")}</td>
+                            <td>${escapeHtml(record.stage || "-")}</td>
+                            <td>${escapeHtml(record.quantity || "-")}</td>
+                        </tr>
+                    `).join("") || '<tr><td colspan="5" class="employee-details-empty">لا توجد سجلات إنتاج لهذا الموظف.</td></tr>'}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+function populateProductionOptions() {
+    document.getElementById("productionModel").innerHTML =
+        '<option value="">اختر الموديل</option>' +
+        models.map(model => `<option value="${model.id}">${escapeHtml(model.code)} - ${escapeHtml(model.name)}</option>`).join("");
+    updateProductionModelOptions();
+
+    document.getElementById("productionSearchModel").innerHTML =
+        '<option value="">اختر الموديل</option>' +
+        models.map(model => `<option value="${model.id}">${escapeHtml(model.code)} - ${escapeHtml(model.name)}</option>`).join("");
+    updateProductionSearchSizes();
+}
+
+function updateProductionSearchSizes() {
+    const modelId = Number(document.getElementById("productionSearchModel").value);
+    const model = models.find(item => item.id === modelId);
+    const quantities = model?.quantities || {};
+    const sizes = [...new Set([
+        ...Object.keys(quantities),
+        ...Object.values(model?.quantitiesByColor || {}).flatMap(value => Object.keys(value || {}))
+    ])];
+
+    document.getElementById("productionSearchSize").innerHTML =
+        '<option value="כל المقاسات">كل المقاسات</option>' +
+        sizes.map(size => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`).join("");
+}
+
+function updateProductionModelOptions() {
+    const modelId = Number(document.getElementById("productionModel").value);
+    const model = models.find(item => item.id === modelId);
+    const quantities = model?.quantities || {};
+    const sizes = [...new Set([
+        ...Object.keys(quantities),
+        ...Object.values(model?.quantitiesByColor || {}).flatMap(value => Object.keys(value || {}))
+    ])];
+    document.getElementById("productionSize").innerHTML =
+        '<option value="">اختر المقاس</option>' +
+        sizes.map(size => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`).join("");
+}
+
+document.getElementById("productionModel").addEventListener("change", updateProductionModelOptions);
+document.getElementById("productionSearchModel").addEventListener("change", updateProductionSearchSizes);
+
+document.getElementById("productionSearchForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const modelId = Number(document.getElementById("productionSearchModel").value);
+    const size = document.getElementById("productionSearchSize").value;
+    const stage = document.getElementById("productionSearchStage").value.trim();
+    const results = document.getElementById("productionSearchResults");
+
+    if (!modelId || !stage) {
+        alert("اختار الموديل واكتب اسم المرحلة للبحث.");
+        return;
+    }
+
+    const searchBtn = document.getElementById("productionSearchBtn");
+    searchBtn.disabled = true;
+    searchBtn.textContent = "جاري البحث...";
+    results.innerHTML = "";
+
+    let query = sb.from("production_records")
+        .select("id, employee_id, production_date, size, stage, quantity, employees(name, code), models(code, name)")
+        .eq("model_id", modelId)
+        .ilike("stage", `%${stage}%`)
+        .order("production_date", { ascending: false })
+        .order("id", { ascending: false });
+
+    if (size !== "كل المقاسات") {
+        query = query.eq("size", size);
+    }
+
+    const { data, error } = await query;
+    searchBtn.disabled = false;
+    searchBtn.textContent = "ابحث عن الموظفين";
+
+    if (error) {
+        console.error(error);
+        results.innerHTML = '<p class="employee-details-empty">تعذر البحث في سجلات الإنتاج.</p>';
+        return;
+    }
+
+    const matches = data || [];
+    if (!matches.length) {
+        results.innerHTML = '<p class="employee-details-empty">مفيش سجلات مطابقة للموديل والمقاس والمرحلة دي.</p>';
+        return;
+    }
+
+    const matchedEmployees = [...new Map(
+        matches
+            .filter(record => record.employees)
+            .map(record => [record.employee_id, record.employees])
+    ).values()];
+
+    results.innerHTML = `
+        <div class="production-summary employee-details-summary">
+            <div class="summary-card"><span>عدد سجلات العمل المطابقة</span><strong>${matches.length}</strong></div>
+            <div class="summary-card"><span>عدد الموظفين</span><strong>${matchedEmployees.length}</strong></div>
+            <div class="summary-card"><span>الموظفون</span><strong>${matchedEmployees.map(employee => escapeHtml(employee.name)).join("، ") || "-"}</strong></div>
+        </div>
+        <div class="stock-matrix-wrap">
+            <table class="stock-matrix">
+                <thead>
+                    <tr>
+                        <th>الموظف</th>
+                        <th>التاريخ</th>
+                        <th>الموديل</th>
+                        <th>المقاس</th>
+                        <th>المرحلة</th>
+                        <th>الكمية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${matches.map(record => `
+                        <tr>
+                            <td>${escapeHtml(record.employees?.name || "-")}</td>
+                            <td>${escapeHtml(record.production_date || "-")}</td>
+                            <td>${escapeHtml(record.models?.code || "-")}</td>
+                            <td>${escapeHtml(record.size || "-")}</td>
+                            <td>${escapeHtml(record.stage || "-")}</td>
+                            <td>${escapeHtml(record.quantity || "-")}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+});
+
+document.getElementById("employeeForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (!isAdmin) {
+        openAuthModal();
+        return;
+    }
+
+    const name = document.getElementById("employeeName").value.trim();
+    const code = document.getElementById("employeeCode").value.trim().toUpperCase();
+    if (!name) return;
+
+    const saveBtn = document.getElementById("saveEmployeeBtn");
+    saveBtn.disabled = true;
+    const { error } = await sb.from("employees").insert({ name, code });
+    saveBtn.disabled = false;
+    if (error) {
+        console.error(error);
+        alert("تعذر إضافة الموظف.");
+        return;
+    }
+    document.getElementById("employeeForm").reset();
+    await loadEmployees();
+    showToast("تمت إضافة الموظف بنجاح ✓");
+});
+
+async function deleteEmployee(employeeId) {
+    if (!isAdmin) {
+        openAuthModal();
+        return;
+    }
+
+    const employee = employees.find(item => Number(item.id) === Number(employeeId));
+    if (!employee) return;
+
+    const confirmed = confirm(`هل تريد حذف الموظف ${employee.name}؟`);
+    if (!confirmed) return;
+
+    const { count, error: recordsError } = await sb
+        .from("production_records")
+        .select("id", { count: "exact", head: true })
+        .eq("employee_id", employeeId);
+
+    if (recordsError) {
+        console.error(recordsError);
+        alert("تعذر التحقق من سجلات إنتاج الموظف.");
+        return;
+    }
+    if (count > 0) {
+        alert("لا يمكن حذف الموظف لوجود سجلات إنتاج مرتبطة به. احذف سجلات الإنتاج الخاصة به أولًا.");
+        return;
+    }
+
+    const { error } = await sb.from("employees").delete().eq("id", employeeId);
+    if (error) {
+        console.error(error);
+        alert("تعذر حذف الموظف.");
+        return;
+    }
+
+    await loadEmployees();
+    await loadProductionReport();
+    showToast("تم حذف الموظف ✓");
+}
+
+document.getElementById("productionForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (!isAdmin) {
+        openAuthModal();
+        return;
+    }
+
+    const employeeId = Number(document.getElementById("productionEmployee").value);
+    const modelId = Number(document.getElementById("productionModel").value);
+    const productionDate = document.getElementById("productionDate").value;
+    const size = document.getElementById("productionSize").value;
+    const stage = document.getElementById("productionStage").value.trim();
+    const quantity = document.getElementById("productionQuantity").value.trim();
+
+    if (!employeeId || !modelId || !productionDate || !size || !stage || !quantity) {
+        alert("أدخل جميع بيانات الإنتاج بشكل صحيح.");
+        return;
+    }
+
+    const saveBtn = document.getElementById("saveProductionBtn");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "جاري الحفظ...";
+    const payload = {
+        employee_id: employeeId,
+        model_id: modelId,
+        production_date: productionDate,
+        size: String(size).trim(),
+        stage: String(stage).trim(),
+        quantity: String(quantity).trim()
+    };
+    const { error } = await sb.from("production_records").insert(payload);
+    saveBtn.disabled = false;
+    saveBtn.textContent = "حفظ الإنتاج";
+
+    if (error) {
+        console.error(error);
+        const details = error.message || error.details || "تعذر حفظ سجل الإنتاج.";
+        console.error("Production insert payload:", payload);
+        alert(`تعذر حفظ سجل الإنتاج:\n${details}`);
+        return;
+    }
+
+    document.getElementById("productionQuantity").value = "";
+    await loadProductionReport();
+    showToast("تم تسجيل الإنتاج بنجاح ✓");
+});
+
+async function loadProductionReport() {
+    const period = document.getElementById("reportPeriod").value;
+    const month = document.getElementById("reportMonth").value;
+    const date = document.getElementById("reportDate").value;
+    const employeeId = Number(document.getElementById("reportEmployee").value);
+    let query = sb.from("production_records")
+        .select("*, employees(name, code), models(code, name)")
+        .order("production_date", { ascending: false })
+        .order("id", { ascending: false });
+
+    if (period === "day" && date) {
+        const nextDay = new Date(`${date}T00:00:00`);
+        nextDay.setDate(nextDay.getDate() + 1);
+        const nextDayString = [
+            nextDay.getFullYear(),
+            String(nextDay.getMonth() + 1).padStart(2, "0"),
+            String(nextDay.getDate()).padStart(2, "0")
+        ].join("-");
+        query = query.gte("production_date", date).lt("production_date", nextDayString);
+    } else if (period === "month" && month) {
+        const [year, monthNumber] = month.split("-").map(Number);
+        const nextMonth = monthNumber === 12
+            ? `${year + 1}-01-01`
+            : `${year}-${String(monthNumber + 1).padStart(2, "0")}-01`;
+        query = query.gte("production_date", `${month}-01`).lt("production_date", nextMonth);
+    }
+    if (employeeId) query = query.eq("employee_id", employeeId);
+
+    const { data, error } = await query;
+    if (error) {
+        console.error(error);
+        document.getElementById("productionTableBody").innerHTML =
+            '<tr><td colspan="7">تعذر تحميل تقرير الإنتاج.</td></tr>';
+        return;
+    }
+
+    productionRecords = data || [];
+    const totalQuantity = productionRecords.reduce((sum, record) => {
+        const numericQuantity = /^\d+$/.test(String(record.quantity || "").trim())
+            ? Number(record.quantity)
+            : 0;
+        return sum + numericQuantity;
+    }, 0);
+    const employeeTotal = new Set(productionRecords.map(record => record.employee_id)).size;
+    const modelTotal = new Set(productionRecords.map(record => record.model_id)).size;
+
+    document.getElementById("productionSummary").innerHTML = `
+        <div class="summary-card"><span>إجمالي الكمية</span><strong>${totalQuantity} قطعة</strong></div>
+        <div class="summary-card"><span>عدد الموظفين</span><strong>${employeeTotal}</strong></div>
+        <div class="summary-card"><span>عدد الموديلات</span><strong>${modelTotal}</strong></div>
+    `;
+
+    document.getElementById("productionTableBody").innerHTML = productionRecords.map(record => `
+        <tr>
+            <td>${escapeHtml(record.production_date)}</td>
+            <td>${escapeHtml(record.employees?.name || "-")}</td>
+            <td>${escapeHtml(record.models?.code || "-")}</td>
+            <td>${escapeHtml(record.size)}</td>
+            <td>${escapeHtml(record.stage)}</td>
+            <td><strong>${escapeHtml(record.quantity || "-")}</strong></td>
+            <td><button type="button" class="production-delete-btn" onclick="deleteProductionRecord(${Number(record.id)})">حذف</button></td>
+        </tr>
+    `).join("") || '<tr><td colspan="7" class="stock-matrix-empty">لا توجد سجلات إنتاج للفترة المحددة.</td></tr>';
+}
+
+async function deleteProductionRecord(recordId) {
+    if (!isAdmin) {
+        openAuthModal();
+        return;
+    }
+
+    const confirmed = confirm("هل تريد حذف سجل الإنتاج هذا؟ لا يمكن التراجع عن الحذف.");
+    if (!confirmed) return;
+
+    const { error } = await sb.from("production_records").delete().eq("id", recordId);
+    if (error) {
+        console.error(error);
+        alert("تعذر حذف سجل الإنتاج.");
+        return;
+    }
+
+    await loadProductionReport();
+    showToast("تم حذف سجل الإنتاج ✓");
+}
+
+document.getElementById("reportPeriod").addEventListener("change", function () {
+    const isDaily = this.value === "day";
+    document.getElementById("reportDateGroup").style.display = isDaily ? "flex" : "none";
+    document.getElementById("reportMonthGroup").style.display = isDaily ? "none" : "flex";
+});
 /* TOAST MESSAGE */
 
 let toastTimeoutId = null;
@@ -2914,9 +4297,9 @@ function initTheme() {
         icon.textContent = isDark ? "☀" : "☾";
     }
 
-    let savedTheme = "light";
+    let savedTheme = "dark";
     try {
-        savedTheme = window.localStorage.getItem("sella-theme") || "light";
+        savedTheme = window.localStorage.getItem("sella-theme") || "dark";
     } catch (error) {
         console.error("تعذر قراءة تفضيل المظهر المحفوظ:", error);
     }
